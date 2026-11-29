@@ -87,7 +87,7 @@ function TileCard({ tile, active, direction }) {
       background: tile.accent,
       border: '1px solid rgba(255,255,255,0.1)',
       boxShadow: '0 32px 80px rgba(0,0,0,0.5)',
-      padding: '32px 28px',
+      padding: 'clamp(20px, 5vw, 32px) clamp(18px, 4.5vw, 28px)',
       display: 'flex',
       flexDirection: 'column',
       justifyContent: 'space-between',
@@ -377,31 +377,12 @@ export default function HeroSection() {
           </p>
 
           {/* CTAs */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center' }}>
+          <div className="hero-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center' }}>
             {/* Primary */}
             <a
               href="#get-started"
               id="hero-cta-primary"
-              style={{
-                padding: '14px 32px',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg, #1A56E8 0%, #0F3AAF 100%)',
-                color: '#fff',
-                fontFamily: "'Inter', system-ui, sans-serif",
-                fontSize: '16px', fontWeight: 700,
-                textDecoration: 'none',
-                boxShadow: '0 6px 24px rgba(26,86,232,0.45)',
-                transition: 'transform 0.18s ease, box-shadow 0.18s ease',
-                whiteSpace: 'nowrap',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 10px 32px rgba(26,86,232,0.6)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.transform = 'none';
-                e.currentTarget.style.boxShadow = '0 6px 24px rgba(26,86,232,0.45)';
-              }}
+              className="tx-button tx-button--primary"
             >
               Get Started Free
             </a>
@@ -414,26 +395,7 @@ export default function HeroSection() {
                 event.preventDefault();
                 openTobenxChat();
               }}
-              style={{
-                display: 'flex', alignItems: 'center', gap: '10px',
-                padding: '13px 24px',
-                borderRadius: '10px',
-                background: 'rgba(37,211,102,0.1)',
-                border: '1px solid rgba(37,211,102,0.35)',
-                color: '#25D366',
-                fontSize: '15px', fontWeight: 600,
-                textDecoration: 'none',
-                transition: 'background 0.18s ease, border-color 0.18s ease',
-                whiteSpace: 'nowrap',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.background = 'rgba(37,211,102,0.18)';
-                e.currentTarget.style.borderColor = 'rgba(37,211,102,0.6)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.background = 'rgba(37,211,102,0.1)';
-                e.currentTarget.style.borderColor = 'rgba(37,211,102,0.35)';
-              }}
+              className="tx-button tx-button--secondary"
             >
               {/* WhatsApp icon */}
               <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
@@ -549,6 +511,7 @@ export default function HeroSection() {
         @media (max-width: 768px) {
           .hero-grid {
             grid-template-columns: 1fr !important;
+            gap: 2.5rem !important;
           }
         }
       `}</style>

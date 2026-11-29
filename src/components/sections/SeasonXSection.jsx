@@ -192,7 +192,7 @@ export default function SeasonXSection() {
         background:
           'radial-gradient(circle at 50% 0%, rgba(54,244,164,0.12), transparent 34%), linear-gradient(180deg, #02090A 0%, #030712 100%)',
         color: '#FFFFFF',
-        padding: '86px 24px 88px',
+        padding: 'clamp(64px, 7vw, 86px) clamp(16px, 3vw, 24px) clamp(68px, 7vw, 88px)',
         borderBottom: '1px solid rgba(255,255,255,0.08)',
         fontFamily: "'Inter', sans-serif",
       }}
@@ -358,7 +358,7 @@ export default function SeasonXSection() {
               aria-labelledby={`season-x-tab-${activeTab}`}
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))',
                 gap: '18px',
               }}
             >

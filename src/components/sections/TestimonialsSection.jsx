@@ -6,7 +6,7 @@ const TESTIMONIALS = [
     quote: 'Tobenx built our site and automated our bookings in one month. We doubled our leads.',
     name: 'Adaeze Nwosu',
     role: 'Small business owner',
-    avatar: '/images/testimonials/adaeze.svg',
+    avatar: '/images/testimonials/adaeze.png',
   },
   {
     quote: 'I took two Academy courses and got hired through JobIn the same month.',
@@ -18,7 +18,7 @@ const TESTIMONIALS = [
     quote: 'Season X had exactly what our customers wanted for the holiday rush.',
     name: 'Chinedu Okafor',
     role: 'Retailer',
-    avatar: '/images/testimonials/chinedu.svg',
+    avatar: '/images/testimonials/chinedu.png',
   },
 ];
 
@@ -65,9 +65,10 @@ export default function TestimonialsSection() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: '18px',
           }}
+          className="testimonials-grid"
         >
           {TESTIMONIALS.map((testimonial) => (
             <article
@@ -150,18 +151,6 @@ export default function TestimonialsSection() {
           ))}
         </div>
 
-        <div
-          style={{
-            margin: '28px auto 0',
-            maxWidth: '620px',
-            textAlign: 'center',
-            color: '#9CA3AF',
-            fontSize: '0.95rem',
-            lineHeight: 1.6,
-          }}
-        >
-          Live Google reviews can be connected here when the verified business profile is ready.
-        </div>
       </div>
     </section>
   );

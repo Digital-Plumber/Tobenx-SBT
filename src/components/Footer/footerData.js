@@ -8,11 +8,12 @@ export const footerLinkGroups = [
     ],
   },
   {
-    title: 'Legal',
+    title: 'Tobenx SBT',
     links: [
-      { label: 'Terms of Service', href: '/ng/legal/terms' },
-      { label: 'Legal', href: '/ng/legal' },
-      { label: 'Privacy Policy', href: '/ng/legal/privacy' },
+      { label: 'Website Design', href: '#website-design' },
+      { label: 'AI Automation', href: '#ai-automation' },
+      { label: 'Digital Marketing', href: '#digital-marketing' },
+      { label: 'Cloud & Infrastructure', href: '#cloud' },
     ],
   },
   {

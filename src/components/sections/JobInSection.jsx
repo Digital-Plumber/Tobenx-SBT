@@ -47,7 +47,7 @@ export default function JobInSection() {
       style={{
         backgroundColor: '#030712',
         color: '#FFFFFF',
-        padding: isDesktop ? '104px 48px' : '68px 20px',
+        padding: isDesktop ? '104px 48px' : 'clamp(48px, 9vw, 68px) 16px',
         borderBottom: '1px solid rgba(255,255,255,0.08)',
         fontFamily: "'Inter', sans-serif",
       }}
@@ -245,21 +245,7 @@ export default function JobInSection() {
 
                 <a
                   href="#contact"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    width: 'fit-content',
-                    minHeight: '44px',
-                    padding: '0 16px',
-                    borderRadius: '12px',
-                    border: '1px solid rgba(255,255,255,0.12)',
-                    backgroundColor: 'rgba(255,255,255,0.055)',
-                    color: '#FFFFFF',
-                    textDecoration: 'none',
-                    fontSize: '0.9rem',
-                    fontWeight: 800,
-                  }}
+                  className="tx-button tx-button--secondary"
                 >
                   <span>{cta}</span>
                   <ArrowRight size={15} strokeWidth={2.7} aria-hidden="true" />

@@ -1,0 +1,92 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+.mobile-header-cta {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 2.5rem !important;
+    padding: 5.5rem 1.25rem 4rem !important;
+  }
+
+  .hero-grid > * {
+    min-width: 0;
+  }
+
+  .hero-actions {
+    gap: 0.75rem !important;
+  }
+
+  .hero-actions .tx-button {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 520px) {
+  #season-x {
+    padding: 4rem 1rem 4.25rem !important;
+  }
+
+  #jobin,
+  .sbt-section {
+    padding-right: 1rem !important;
+    padding-left: 1rem !important;
+  }
+
+  .hero-actions {
+    align-items: stretch !important;
+  }
+
+  .hero-actions .tx-button {
+    width: 100%;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #testimonials {
+    padding: 3rem 1rem 4rem !important;
+  }
+
+  .testimonials-grid article {
+    min-height: 0 !important;
+    padding: 1.35rem !important;
+  }
+
+  .trust-stats-section {
+    padding: 3rem 1rem 1.5rem !important;
+  }
+
+  .tobenx-chat {
+    right: 0.75rem;
+    bottom: 5.5rem;
+    left: 0.75rem;
+    width: auto;
+    height: min(36rem, calc(100dvh - 7rem));
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-grid {
+    padding-right: 1rem !important;
+    padding-left: 1rem !important;
+  }
+
+  .tx-button {
+    padding-right: 1rem;
+    padding-left: 1rem;
+    font-size: 0.9rem;
+  }
+}

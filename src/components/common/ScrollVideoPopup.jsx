@@ -90,9 +90,9 @@ export default function ScrollVideoPopup({
   // ── Inline style objects ───────────────────────────────────────
   const wrapStyle = {
     position: 'fixed',
-    bottom: '24px',
-    right: '24px',
-    width: '320px',
+    bottom: '16px',
+    right: '16px',
+    width: 'min(320px, calc(100vw - 32px))',
     borderRadius: '16px',
     overflow: 'hidden',
     background: '#061A1C',

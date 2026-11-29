@@ -67,7 +67,7 @@
 
 .footer-link:hover,
 .footer-link:focus-visible {
-  color: #fff;
+  color: #65f8bb;
 }
 
 .footer-link:focus-visible {
@@ -85,17 +85,11 @@
   border-top: 1px solid #121c1e;
 }
 
-.footer-region {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #e0e0e0;
+.footer-copyright {
+  margin: 0;
+  color: #a1a1aa;
   font-size: 0.82rem;
-  white-space: nowrap;
-}
-
-.footer-region__divider {
-  color: #52525b;
+  line-height: 1.5;
 }
 
 .footer-socials {
@@ -107,16 +101,28 @@
   gap: 0.6rem;
 }
 
-.footer-socials .footer-link {
+.footer-social-link {
   display: inline-flex;
-  min-width: 2.25rem;
-  min-height: 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
   align-items: center;
   justify-content: center;
-  padding: 0 0.45rem;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
-  font-size: 0.72rem;
+  color: #a1a1aa;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.footer-social-link:hover,
+.footer-social-link:focus-visible {
+  color: #65f8bb;
+  border-color: rgba(54, 244, 164, 0.55);
+  background: rgba(54, 244, 164, 0.1);
+}
+
+.footer-social-link:focus-visible {
+  outline: 2px solid #36f4a4;
+  outline-offset: 3px;
 }
 
 @media (max-width: 1100px) {

@@ -18,6 +18,7 @@ const BADGES = [
 export default function TrustStatsBar() {
   return (
     <section
+      className="trust-stats-section"
       style={{
         backgroundColor: '#030712',
         padding: '72px 24px 34px',

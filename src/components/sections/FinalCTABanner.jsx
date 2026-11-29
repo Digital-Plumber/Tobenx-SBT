@@ -15,16 +15,15 @@ export default function FinalCTABanner() {
             Join hundreds of African businesses already building smarter with Tobenx.
           </p>
           <div className="final-cta__actions">
-            <button className="final-cta__button final-cta__button--primary" type="button" onClick={openTobenxChat}>
+            <button className="tx-button tx-button--primary final-cta__button final-cta__button--primary" type="button" onClick={openTobenxChat}>
               <MessageCircle size={18} aria-hidden="true" />
               Chat with our team
             </button>
-            <a className="final-cta__button final-cta__button--secondary" href={`tel:+${WHATSAPP_NUMBER}`}>
+            <a className="tx-button tx-button--secondary final-cta__button final-cta__button--secondary" href={`tel:+${WHATSAPP_NUMBER}`}>
               <Phone size={17} aria-hidden="true" />
               Call our team
             </a>
           </div>
-          <p className="final-cta__note">A focused conversation about your goals. No pressure.</p>
         </div>
         <div className="final-cta__accent" aria-hidden="true" />
       </div>

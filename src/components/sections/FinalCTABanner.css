@@ -75,50 +75,19 @@
 }
 
 .final-cta__button {
-  display: inline-flex;
-  min-height: 3.25rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  padding: 0.8rem 1.25rem;
-  border: 1px solid transparent;
-  border-radius: 0.85rem;
-  font-size: 0.95rem;
-  font-weight: 650;
-  line-height: 1.2;
-  text-decoration: none;
-  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
-}
-
-.final-cta__button:hover {
-  transform: translateY(-2px);
+  min-height: 3rem;
 }
 
 .final-cta__button:focus-visible {
-  outline: 3px solid rgba(114, 224, 176, 0.7);
-  outline-offset: 3px;
+  outline-color: rgba(54, 244, 164, 0.72);
 }
 
 .final-cta__button--primary {
-  color: #062117;
-  background: #72e0b0;
-  box-shadow: 0 8px 24px rgba(47, 190, 133, 0.18);
-}
-
-.final-cta__button--primary:hover {
-  background: #8aebc1;
-  box-shadow: 0 12px 30px rgba(47, 190, 133, 0.28);
+  color: var(--tobenx-button-ink);
 }
 
 .final-cta__button--secondary {
-  border-color: rgba(203, 213, 225, 0.24);
-  color: #edf4f5;
-  background: rgba(255, 255, 255, 0.045);
-}
-
-.final-cta__button--secondary:hover {
-  border-color: rgba(203, 213, 225, 0.42);
-  background: rgba(255, 255, 255, 0.09);
+  color: #f3f7f8;
 }
 
 .final-cta__note {

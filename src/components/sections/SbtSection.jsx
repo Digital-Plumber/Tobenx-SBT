@@ -244,6 +244,7 @@ export default function SbtSection({
   return (
     <section
       id={sectionId}
+      className="sbt-section"
       style={{
         backgroundColor: '#030712',
         padding: isDesktop ? '100px 48px' : '64px 20px',
@@ -412,20 +413,7 @@ export default function SbtSection({
             >
               <a
                 href={currentService.ctaLink}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  backgroundColor: '#36F4A4',
-                  color: '#061A1C',
-                  fontWeight: 800,
-                  fontSize: '0.95rem',
-                  padding: '12px 24px',
-                  borderRadius: '10px',
-                  textDecoration: 'none',
-                  transition: 'all 0.2s ease',
-                  boxShadow: '0 4px 16px rgba(54, 244, 164, 0.25)',
-                }}
+                className="tx-button tx-button--primary"
               >
                 <span>{currentService.ctaText}</span>
               </a>
@@ -520,20 +508,7 @@ export default function SbtSection({
             {/* Primary CTA */}
             <a
               href={primaryCta.href}
-              style={{
-                backgroundColor: '#10B981',
-                color: '#000000',
-                fontWeight: 700,
-                fontSize: '0.9rem',
-                padding: '12px 24px',
-                borderRadius: '8px',
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                whiteSpace: 'nowrap',
-              }}
+              className="tx-button tx-button--primary"
             >
               <span>{primaryCta.label}</span>
               <span>→</span>
@@ -545,21 +520,7 @@ export default function SbtSection({
               onClick={secondaryCta.href === '#chat' ? (event) => { event.preventDefault(); openTobenxChat(); } : undefined}
               target={secondaryCta.external ? '_blank' : undefined}
               rel={secondaryCta.external ? 'noopener noreferrer' : undefined}
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.06)',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                color: '#FFFFFF',
-                fontWeight: 600,
-                fontSize: '0.9rem',
-                padding: '12px 24px',
-                borderRadius: '8px',
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                whiteSpace: 'nowrap',
-              }}
+              className="tx-button tx-button--secondary"
             >
               <span>{secondaryCta.label}</span>
             </a>
