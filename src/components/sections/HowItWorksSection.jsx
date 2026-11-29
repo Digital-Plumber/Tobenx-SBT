@@ -62,7 +62,7 @@ export default function HowItWorksSection() {
             margin: isDesktop ? '0 0 54px' : '0 0 38px',
             textAlign: 'center',
             fontFamily: "'Montserrat', sans-serif",
-            fontSize: 'clamp(2.7rem, 6vw, 5.4rem)',
+            fontSize: 'clamp(2.2rem, 4vw, 3.8rem)',
             lineHeight: 0.96,
             fontWeight: 900,
             letterSpacing: '-0.045em',

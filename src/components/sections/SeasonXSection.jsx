@@ -231,7 +231,7 @@ export default function SeasonXSection() {
                 maxWidth: '780px',
                 fontFamily: "'Montserrat', sans-serif",
                 fontWeight: 900,
-                fontSize: 'clamp(2.5rem, 5vw, 4.7rem)',
+                fontSize: 'clamp(2rem, 4vw, 3.3rem)',
                 lineHeight: 0.98,
                 letterSpacing: '-0.045em',
               }}

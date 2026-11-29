@@ -43,7 +43,6 @@ const NAV = [
       { icon: '📄', label: 'CV Builder', href: '#cv-builder' },
     ],
   },
-  { label: 'Pricing', href: '#pricing' },
   { label: 'About',   href: '#about' },
 ];
 
@@ -68,11 +67,11 @@ function WAIcon() {
 }
 
 // ── Dropdown panel ────────────────────────────────────────────────────────────
-function Dropdown({ items, visible }) {
+function Dropdown({ items, visible, id, onSelect }) {
   return (
-    <div role="menu" style={{
+    <div id={id} role="menu" aria-hidden={!visible} style={{
       position: 'absolute',
-      top: 'calc(100% + 10px)',
+      top: '100%',
       left: '50%',
       transform: visible
         ? 'translateX(-50%) translateY(0)'
@@ -91,7 +90,7 @@ function Dropdown({ items, visible }) {
       transition: 'opacity 0.18s ease, transform 0.18s ease',
     }}>
       {items.map((it) => (
-        <a key={it.label} href={it.href} role="menuitem" style={{
+        <a key={it.label} href={it.href} role="menuitem" tabIndex={visible ? 0 : -1} onClick={onSelect} style={{
           display: 'flex', alignItems: 'center', gap: '10px',
           padding: '10px 14px', borderRadius: '9px',
           color: 'rgba(255,255,255,0.85)', textDecoration: 'none',
@@ -160,7 +159,7 @@ export default function Header() {
         }}>
 
           {/* Logo */}
-          <a href="/" aria-label="Tobenx – Home" style={{
+          <a href="/" aria-label="Tobenx - Home" style={{
             flexShrink: 0, display: 'inline-flex', alignItems: 'center', textDecoration: 'none',
           }}>
             <TobenxLogo variant="horizontal" size="sm" theme="dark" />
@@ -177,14 +176,20 @@ export default function Header() {
                 const hasDrop = Boolean(item.dropdown);
                 const isOpen  = open === item.label;
                 return (
-                  <div key={item.label} style={{ position: 'relative' }}
+                  <div
+                    key={item.label}
+                    style={{ position: 'relative' }}
                     onMouseEnter={() => hasDrop && setOpen(item.label)}
                     onMouseLeave={() => hasDrop && setOpen(null)}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(null);
+                    }}
                   >
                     {hasDrop ? (
                       <button
                         aria-haspopup="true"
                         aria-expanded={isOpen}
+                        aria-controls={`nav-menu-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                         onClick={() => setOpen(isOpen ? null : item.label)}
                         style={{
                           display: 'inline-flex', alignItems: 'center', gap: '5px',
@@ -238,7 +243,14 @@ export default function Header() {
                         )}
                       </a>
                     )}
-                    {hasDrop && <Dropdown items={item.dropdown} visible={isOpen} />}
+                    {hasDrop && (
+                      <Dropdown
+                        id={`nav-menu-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                        items={item.dropdown}
+                        visible={isOpen}
+                        onSelect={() => setOpen(null)}
+                      />
+                    )}
                   </div>
                 );
               })}

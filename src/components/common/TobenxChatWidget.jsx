@@ -1,69 +1,88 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Bot, Send, X } from 'lucide-react';
 import { TOBENX_CHAT_EVENT } from '../../utils/chatEvents';
+import { WHATSAPP_NUMBER } from '../../config/contact';
 import './TobenxChatWidget.css';
 
-function getHumanContactUrl(history = []) {
+const QUICK_QUESTIONS = ['Website', 'AI automation', 'Marketing', 'Training', 'Jobs & hiring', 'Pricing'];
+
+function getHandoffUrl(history = []) {
   const conversation = history
     .slice(-8)
-    .map((message) => `${message.from === 'user' ? 'Customer' : 'Assistant'}: ${message.text.slice(0, 180)}`)
+    .map(({ from, text }) => `${from === 'user' ? 'Customer' : 'Tobenx assistant'}: ${text.slice(0, 180)}`)
     .join('\n');
-  const recentConversation = conversation.length > 1200
-    ? `…\n${conversation.slice(-1200)}`
-    : conversation;
-  const text = recentConversation
-    ? `Hi Tobenx, please help me with this conversation:\n${recentConversation}`
-    : 'Hi Tobenx, I would like to speak with someone';
-  return `https://wa.me/2348000000000?text=${encodeURIComponent(text)}`;
+  const message = `Hi Tobenx, I’d like some help.\n\n${conversation}`.slice(0, 1400);
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
-
-const QUICK_QUESTIONS = ['Websites', 'AI automation', 'Marketing', 'Training', 'Jobs & hiring', 'Pricing'];
 
 function getReply(message) {
-  const text = message.toLowerCase();
+  const text = message.toLowerCase().replace(/[’']/g, '');
   const handoff = (reply) => ({ text: reply, handoff: true });
 
-  if (/\b(hello|hi|hey|good morning|good afternoon)\b/.test(text)) {
-    return { text: 'Hi. What would you like help with: a website, automation, marketing, training, hiring, or pricing?' };
+  if (/\b(hello|hi|hey|good morning|good afternoon|good evening)\b/.test(text)) {
+    return { text: 'Hi there 👋 Welcome to Tobenx. What are you hoping to do? I can help with a website, automation, marketing, training, or hiring.' };
   }
-  if (/\b(price|pricing|cost|quote|budget|how much)\b/.test(text)) {
-    return handoff('I don’t have confirmed pricing. Send your project details to our team on WhatsApp for a quote.');
+  if (/\b(who are you|what can you do|help|services)\b/.test(text)) {
+    return { text: 'I’m Tobenx’s website assistant. I can help you explore websites, online stores, AI automation, digital marketing, cloud services, training, and hiring. Tell me what you’re working on and I’ll suggest a useful next step.' };
   }
-  if (/\b(cloud|hosting|infrastructure|backup|ssl)\b/.test(text)) {
-    return { text: 'Cloud and infrastructure services include hosting, automated backups, SSL, and infrastructure management. What are you currently hosting or planning to launch?' };
+  if (/\b(thanks|thank you|thx)\b/.test(text)) {
+    return { text: 'You’re welcome! If you have another question, just send it here. You can also chat with a Tobenx team member on WhatsApp.' };
   }
-  if (/\b(website|web site|web design|ecommerce|e-commerce|online store)\b/.test(text)) {
-    return { text: 'Tobenx builds fast, mobile-friendly websites and online stores. The site lists Webflow, WordPress, React, and Next.js among the supported technologies. What kind of site do you need?' };
+  if (/\b(price|pricing|cost|quote|budget|how much|expensive|cheap)\b/.test(text)) {
+    return handoff('Pricing depends on the scope, features, and support you need, so I don’t want to guess at a figure. What are you looking to build, and do you have a budget range in mind? A Tobenx team member can discuss a quote with you on WhatsApp.');
+  }
+  if (/\b(clothing|clothes|fashion|apparel|boutique|dress|garment|shirt|shoes)\b/.test(text) && /\b(website|site|store|sell|online|shop)\b/.test(text)) {
+    return { text: 'Great! Tobenx can help you set up a mobile-friendly clothing store where customers can browse products and place orders. Are you starting from scratch, and do you already have product photos and prices ready?' };
+  }
+  if (/\b(domain|web address|url)\b/.test(text)) {
+    return { text: 'You can use a domain you already own or register a new one for your site. Do you have a domain name in mind, or would you like help choosing one?' };
+  }
+  if (/\b(payment|payments|pay|checkout|card|bank transfer|paystack|flutterwave)\b/.test(text)) {
+    return { text: 'Payment options depend on your store setup and the countries you sell to. Which country are you based in, and where do you plan to sell? I can connect you with the team to confirm suitable providers.' };
+  }
+  if (/\b(delivery|shipping|ship|dispatch|fulfil|fulfill|logistics)\b/.test(text)) {
+    return { text: 'Your store can present delivery information to customers, while the best shipping setup depends on your location and delivery partners. Where will you be shipping from, and which areas do you need to reach?' };
+  }
+  if (/\b(inventory|stock|size|sizes|colour|color|variants|product listing|products)\b/.test(text)) {
+    return { text: 'Product listings can show the details shoppers need to choose what to buy. For clothing, that often means clear photos, prices, sizes, colours, and stock information. About how many products are you planning to list?' };
+  }
+  if (/\b(website|web site|web design|ecommerce|e-commerce|online store|shopify|site|store|sell online)\b/.test(text)) {
+    return { text: 'Tobenx creates websites and online stores for businesses. We can shape the design, product pages, and buying journey around your goals. What do you plan to sell, and are you starting a new site or updating one you already have?' };
   }
   if (/\b(ai|automation|chatbot|artificial intelligence|workflow)\b/.test(text)) {
-    return { text: 'AI automation can cover bookings, customer replies, sales workflows, content generation, and support. Which task would you like to automate?' };
+    return { text: 'AI and workflow automation can help reduce repetitive work in areas like customer support, bookings, sales, and content. Which task takes up the most time for your team, and what tools do you use today?' };
   }
-  if (/\b(ads|advertising|marketing|social media|campaign|seo)\b/.test(text)) {
-    return { text: 'Digital marketing services listed here include SEO, ad campaign management, and social growth across Instagram, TikTok, Google Ads, Meta, and LinkedIn. Which channel or goal are you focused on?' };
+  if (/\b(ads|advertising|marketing|social media|campaign|seo|instagram|tiktok|facebook|google)\b/.test(text)) {
+    return { text: 'Tobenx offers digital marketing support across SEO, paid campaigns, and social growth. What is your main goal right now: more leads, more sales, or stronger brand awareness? Which channels are you using already?' };
   }
   if (/\b(academy|training|course|learn|class|certificate|skill)\b/.test(text)) {
-    return { text: 'Tobenx Academy offers on-demand, self-paced courses in code, AI, design, and marketing, with career support through JobIn. Which skill are you interested in?' };
+    return { text: 'Tobenx Academy offers self-paced learning in areas such as coding, AI, design, and marketing, with career support. Which skill are you hoping to learn, and are you a beginner or building on experience?' };
   }
-  if (/\b(job|career|vacancy|hiring|hire|freelancer|cv|resume)\b/.test(text)) {
-    return { text: 'JobIn includes SoftHire for hiring developers, iWork for freelancer matching, job listings, and a CV builder. Are you looking to hire, find freelance work, or apply for a job?' };
+  if (/\b(job|career|vacancy|hiring|hire|freelancer|cv|resume|work)\b/.test(text)) {
+    return { text: 'JobIn supports employers and job seekers with hiring, freelance matching, job listings, and CV tools. Are you looking to hire, find freelance work, or apply for a role?' };
   }
-  if (/\b(human|person|someone|agent|representative|whatsapp|reach out|talk to|speak with|contact)\b/.test(text)) {
-    return handoff('You can continue with a Tobenx team member on WhatsApp.');
+  if (/\b(cloud|hosting|infrastructure|backup|ssl|security)\b/.test(text)) {
+    return { text: 'Tobenx can help with hosting and cloud infrastructure, including backups, SSL, and ongoing management. What are you hosting now, or what are you planning to launch?' };
   }
-
-  return handoff('I don’t have verified information to answer that. Continue on WhatsApp and our team can help with your question.');
+  if (/\b(time|timeline|long|duration|when|how soon|launch)\b/.test(text)) {
+    return { text: 'The timeline depends on project scope and how ready the content and materials are. What are you hoping to launch, and do you have a target date? The team can confirm a realistic schedule.' };
+  }
+  if (/\b(human|person|someone|agent|representative|whatsapp|reach out|talk to|speak with|contact|team)\b/.test(text)) {
+    return handoff('Of course. Tap below to open WhatsApp and chat with a Tobenx team member. Your recent messages will be included so you do not have to repeat yourself.');
+  }
+  return handoff('I’m not sure I have the right answer yet. Tell me what you’re trying to do, or open WhatsApp to ask a Tobenx team member. Your recent messages will be included.');
 }
+
+const initialMessages = [{
+  id: 1,
+  from: 'assistant',
+  text: 'Hi, I’m the Tobenx assistant 👋 I can help you explore our services and find the right next step. What are you looking to do?',
+}];
 
 export default function TobenxChatWidget() {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState('');
-  const [messages, setMessages] = useState([
-    {
-      id: 1,
-      from: 'assistant',
-      text: 'Hi, I’m the Tobenx assistant. I can answer questions about services shown on this site or connect you with the team.',
-    },
-  ]);
+  const [messages, setMessages] = useState(initialMessages);
   const inputRef = useRef(null);
   const endRef = useRef(null);
 
@@ -87,16 +106,19 @@ export default function TobenxChatWidget() {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [messages, open]);
 
-  function sendMessage(event) {
-    event.preventDefault();
-    const text = draft.trim();
-    if (!text) return;
-
-    const userMessage = { id: Date.now(), from: 'user', text };
+  function sendMessage(text) {
+    const cleanText = text.trim();
+    if (!cleanText) return;
+    const userMessage = { id: Date.now(), from: 'user', text: cleanText };
     const conversation = [...messages, userMessage];
-    const reply = { id: Date.now() + 1, from: 'assistant', ...getReply(text), handoffHistory: conversation };
+    const reply = { id: Date.now() + 1, from: 'assistant', ...getReply(cleanText), handoffHistory: conversation };
     setMessages([...conversation, reply]);
     setDraft('');
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    sendMessage(draft);
   }
 
   return (
@@ -121,34 +143,23 @@ export default function TobenxChatWidget() {
             {messages.map((message) => (
               <div className={`tobenx-chat__message tobenx-chat__message--${message.from}`} key={message.id}>
                 <p>{message.text}</p>
-                {message.from === 'assistant' && message.handoff && (
-                  <a className="tobenx-chat__human-link" href={getHumanContactUrl(message.handoffHistory)} target="_blank" rel="noopener noreferrer">
-                    Send chat history on WhatsApp <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                )}
               </div>
             ))}
-            {messages.length === 1 && (
+            {messages.length === 1 ? (
               <div className="tobenx-chat__quick-questions" aria-label="Suggested questions">
                 {QUICK_QUESTIONS.map((question) => (
-                  <button key={question} type="button" onClick={() => {
-                    const reply = getReply(question);
-                    const userMessage = { id: Date.now(), from: 'user', text: question };
-                    const conversation = [...messages, userMessage];
-                    setMessages([
-                      ...conversation,
-                      { id: Date.now() + 1, from: 'assistant', ...reply, handoffHistory: conversation },
-                    ]);
-                  }}>
-                    {question}
-                  </button>
+                  <button key={question} type="button" onClick={() => sendMessage(question)}>{question}</button>
                 ))}
               </div>
+            ) : (
+              <a className="tobenx-chat__human-link" href={getHandoffUrl(messages)} target="_blank" rel="noopener noreferrer">
+                Chat with a person on WhatsApp <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
             )}
             <div ref={endRef} />
           </div>
 
-          <form className="tobenx-chat__composer" onSubmit={sendMessage}>
+          <form className="tobenx-chat__composer" onSubmit={handleSubmit}>
             <label className="tobenx-chat__sr-only" htmlFor="tobenx-chat-input">Write your message</label>
             <input
               id="tobenx-chat-input"
@@ -163,12 +174,10 @@ export default function TobenxChatWidget() {
               <Send size={17} aria-hidden="true" />
             </button>
           </form>
-          <p className="tobenx-chat__disclaimer">Recent chat history is prefilled in WhatsApp. Review it before sending.</p>
+          <p className="tobenx-chat__disclaimer">Your recent chat is prefilled in WhatsApp. Review it before sending.</p>
         </section>
       )}
-      <span className="tobenx-chat__announcement" aria-live="polite">
-        {open ? 'Chat opened' : ''}
-      </span>
+      <span className="tobenx-chat__announcement" aria-live="polite">{open ? 'Chat opened' : ''}</span>
     </>
   );
 }

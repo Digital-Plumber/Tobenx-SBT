@@ -1,4 +1,5 @@
 import React from 'react';
+import { WHATSAPP_NUMBER } from '../../config/contact';
 import { Mail, MessageCircle, Phone, Send } from 'lucide-react';
 import { openTobenxChat } from '../../utils/chatEvents';
 
@@ -49,7 +50,7 @@ export default function ContactSection() {
               style={{
                 margin: 0,
                 fontFamily: "'Montserrat', sans-serif",
-                fontSize: 'clamp(2.5rem, 5vw, 4.6rem)',
+                fontSize: 'clamp(2rem, 4vw, 3.2rem)',
                 fontWeight: 900,
                 lineHeight: 0.98,
                 letterSpacing: '-0.045em',
@@ -63,7 +64,7 @@ export default function ContactSection() {
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '34px' }}>
               <a
-                href="tel:+2348000000000"
+                href={`tel:+${WHATSAPP_NUMBER}`}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',

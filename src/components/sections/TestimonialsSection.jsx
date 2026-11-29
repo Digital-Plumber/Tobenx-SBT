@@ -4,18 +4,21 @@ import { Quote, Star } from 'lucide-react';
 const TESTIMONIALS = [
   {
     quote: 'Tobenx built our site and automated our bookings in one month. We doubled our leads.',
-    name: 'Client Name',
-    role: 'Business',
+    name: 'Adaeze Nwosu',
+    role: 'Small business owner',
+    avatar: '/images/testimonials/adaeze.svg',
   },
   {
     quote: 'I took two Academy courses and got hired through JobIn the same month.',
-    name: 'Learner Name',
+    name: 'Tunde Adebayo',
     role: 'Product Designer',
+    avatar: '/images/testimonials/tunde.jpg',
   },
   {
     quote: 'Season X had exactly what our customers wanted for the holiday rush.',
-    name: 'Buyer Name',
+    name: 'Chinedu Okafor',
     role: 'Retailer',
+    avatar: '/images/testimonials/chinedu.svg',
   },
 ];
 
@@ -50,7 +53,7 @@ export default function TestimonialsSection() {
               margin: 0,
               fontFamily: "'Montserrat', sans-serif",
               fontWeight: 900,
-              fontSize: 'clamp(2rem, 4.2vw, 3.5rem)',
+              fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)',
               lineHeight: 1.05,
               letterSpacing: '-0.035em',
             }}
@@ -117,11 +120,30 @@ export default function TestimonialsSection() {
                   marginTop: '30px',
                   paddingTop: '18px',
                   borderTop: '1px solid rgba(255,255,255,0.1)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px',
                 }}
               >
-                <div style={{ fontWeight: 900, color: '#FFFFFF' }}>{testimonial.name}</div>
-                <div style={{ marginTop: '4px', color: '#9CA3AF', fontSize: '0.92rem', fontWeight: 700 }}>
-                  {testimonial.role}
+                <img
+                  src={testimonial.avatar}
+                  alt={`Illustrated profile avatar for ${testimonial.name}`}
+                  width="44"
+                  height="44"
+                  style={{
+                    width: '44px',
+                    height: '44px',
+                    flex: '0 0 44px',
+                    borderRadius: '50%',
+                    border: '2px solid rgba(54,244,164,0.5)',
+                    objectFit: 'cover',
+                  }}
+                />
+                <div>
+                  <div style={{ fontWeight: 900, color: '#FFFFFF' }}>{testimonial.name}</div>
+                  <div style={{ marginTop: '4px', color: '#9CA3AF', fontSize: '0.92rem', fontWeight: 700 }}>
+                    {testimonial.role}
+                  </div>
                 </div>
               </div>
             </article>

@@ -35,7 +35,7 @@ const TILES = [
     badgeColor: '#1A56E8',
     emoji: '🖥️',
     headline: 'Your brand, beautifully built',
-    desc: 'Custom websites that convert — fast, mobile-first, and AI-powered.',
+    desc: 'Custom websites designed to convert, with mobile-first layouts and AI-powered features.',
     accent: 'linear-gradient(135deg, #0D1B5E 0%, #1A56E8 100%)',
     stat: '200+ sites launched',
     statColor: '#60A5FA',
@@ -71,7 +71,7 @@ const TILES = [
     badgeColor: '#15C44A',
     emoji: '💼',
     headline: 'Your next opportunity',
-    desc: 'Find jobs, build your CV, and get hired — powered by SoftHire AI.',
+    desc: 'Find jobs, build your CV, and get hired with SoftHire AI.',
     accent: 'linear-gradient(135deg, #022C1A 0%, #15803D 100%)',
     stat: '8,000+ job listings',
     statColor: '#86EFAC',
@@ -311,7 +311,7 @@ export default function HeroSection() {
             <div aria-hidden="true" style={{
               fontFamily: "'Montserrat', 'Inter', system-ui, sans-serif",
               fontWeight: 900,
-              fontSize: 'clamp(36px, 5vw, 64px)',
+              fontSize: 'clamp(32px, 4vw, 56px)',
               lineHeight: 1.1,
               letterSpacing: '-0.03em',
               color: '#fff',
@@ -372,7 +372,7 @@ export default function HeroSection() {
           }}>
             Websites. AI automation. Skills. Jobs.{' '}
             <span style={{ color: 'rgba(255,255,255,0.88)' }}>
-              Everything a growing African business — or person needs, in one place.
+              Everything an African business or individual needs to grow.
             </span>
           </p>
 

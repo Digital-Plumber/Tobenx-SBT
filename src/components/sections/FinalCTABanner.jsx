@@ -1,4 +1,5 @@
 import React from 'react';
+import { WHATSAPP_NUMBER } from '../../config/contact';
 import { MessageCircle, Phone } from 'lucide-react';
 import { openTobenxChat } from '../../utils/chatEvents';
 import './FinalCTABanner.css';
@@ -18,7 +19,7 @@ export default function FinalCTABanner() {
               <MessageCircle size={18} aria-hidden="true" />
               Chat with our team
             </button>
-            <a className="final-cta__button final-cta__button--secondary" href="tel:+2348000000000">
+            <a className="final-cta__button final-cta__button--secondary" href={`tel:+${WHATSAPP_NUMBER}`}>
               <Phone size={17} aria-hidden="true" />
               Call our team
             </a>

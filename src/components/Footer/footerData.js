@@ -1,0 +1,43 @@
+export const footerLinkGroups = [
+  {
+    title: 'Tobenx Platform',
+    links: [
+      { label: 'Phone Accessories', whatsapp: true },
+      { label: 'Tech E-books', href: '/editions' },
+      { label: 'Courses', href: 'https://www.shopifyacademy.com' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Terms of Service', href: '/ng/legal/terms' },
+      { label: 'Legal', href: '/ng/legal' },
+      { label: 'Privacy Policy', href: '/ng/legal/privacy' },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { label: 'Careers', href: 'https://www.shopify.com/careers' },
+      { label: 'Free Tools', href: '/ng/tools' },
+      { label: 'Changelog', href: 'https://changelog.shopify.com' },
+    ],
+  },
+  {
+    title: 'Support',
+    links: [
+      { label: 'Tobenx SBT Help Center', href: 'https://help.shopify.com/en' },
+      { label: 'Hire a Partner', href: '/ng/partners/directory' },
+      { label: 'Service Status', href: 'https://shopifystatus.com' },
+    ],
+  },
+];
+
+export const footerSocialLinks = [
+  { label: 'Facebook', href: 'https://www.facebook.com/shopify' },
+  { label: 'X', href: 'https://twitter.com/shopify' },
+  { label: 'YouTube', href: 'https://www.youtube.com/user/shopify' },
+  { label: 'Instagram', href: 'https://www.instagram.com/shopify/' },
+  { label: 'TikTok', href: 'https://www.tiktok.com/@shopify' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/shopify' },
+];

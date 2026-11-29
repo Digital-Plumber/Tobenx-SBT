@@ -25,7 +25,7 @@ const JOBIN_FEATURES = [
   },
   {
     title: 'CV Builder',
-    desc: 'Build a standout CV - manually or with AI.',
+    desc: 'Build a standout CV manually or with AI.',
     cta: 'Build My CV',
     icon: FileText,
     accent: '#C084FC',
@@ -71,7 +71,7 @@ export default function JobInSection() {
               margin: 0,
               fontFamily: "'Montserrat', sans-serif",
               fontWeight: 900,
-              fontSize: 'clamp(2.55rem, 6vw, 5.2rem)',
+              fontSize: 'clamp(2rem, 4vw, 3.6rem)',
               lineHeight: 0.95,
               letterSpacing: '-0.045em',
             }}

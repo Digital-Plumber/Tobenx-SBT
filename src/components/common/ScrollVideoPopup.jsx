@@ -7,7 +7,7 @@ import React, { useState, useEffect, useRef } from 'react';
  * the user scrolls past 80 px (i.e. leaves the hero section).
  * 
  * Uses 100% inline styles so NO Tailwind class is needed for the
- * critical show/hide logic – making it impossible for a missing
+ * critical show/hide logic - making it impossible for a missing
  * CSS class to silently hide the component.
  */
 export default function ScrollVideoPopup({
@@ -18,6 +18,7 @@ export default function ScrollVideoPopup({
 }) {
   const videoRef     = useRef(null);
   const [visible, setVisible]   = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [muted, setMuted]       = useState(true);
   const [playing, setPlaying]   = useState(false);
@@ -33,12 +34,24 @@ export default function ScrollVideoPopup({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    const footer = document.querySelector('footer[data-component-name="footer"]');
+    if (!footer || !('IntersectionObserver' in window)) return undefined;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setFooterVisible(entry.isIntersecting);
+    }, { threshold: 0 });
+
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
   // ── Auto-play when popup becomes visible ──────────────────────
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
 
-    if (visible && !dismissed) {
+    if (visible && !footerVisible && !dismissed) {
       vid.muted = true;
       setMuted(true);
       vid.play()
@@ -52,7 +65,7 @@ export default function ScrollVideoPopup({
       vid.pause();
       setPlaying(false);
     }
-  }, [visible, dismissed]);
+  }, [visible, footerVisible, dismissed]);
 
   function togglePlay() {
     const vid = videoRef.current;
@@ -72,7 +85,7 @@ export default function ScrollVideoPopup({
     setMuted(vid.muted);
   }
 
-  const show = visible && !dismissed;
+  const show = visible && !footerVisible && !dismissed;
 
   // ── Inline style objects ───────────────────────────────────────
   const wrapStyle = {
