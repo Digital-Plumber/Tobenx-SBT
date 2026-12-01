@@ -247,7 +247,7 @@ export default function SbtSection({
       className="sbt-section"
       style={{
         backgroundColor: '#030712',
-        padding: isDesktop ? '100px 48px' : '64px 20px',
+        padding: isDesktop ? '88px 48px' : '56px 20px',
         color: '#FFFFFF',
         fontFamily: "'Inter', sans-serif",
         position: 'relative',
@@ -278,7 +278,7 @@ export default function SbtSection({
             style={{
               fontFamily: "'Montserrat', sans-serif",
               fontWeight: 900,
-              fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)',
+              fontSize: 'clamp(1.65rem, 3.2vw, 2.4rem)',
               lineHeight: 1.15,
               color: '#FFFFFF',
               margin: '0 0 16px 0',
@@ -291,7 +291,7 @@ export default function SbtSection({
           {/* Subtitle */}
           <p
             style={{
-              fontSize: 'clamp(1rem, 1.6vw, 1.15rem)',
+              fontSize: 'clamp(0.96rem, 1.5vw, 1.08rem)',
               color: '#9CA3AF',
               maxWidth: '720px',
               margin: '0 auto',
@@ -380,7 +380,7 @@ export default function SbtSection({
                   style={{
                     fontFamily: "'Montserrat', sans-serif",
                     fontWeight: 900,
-                    fontSize: 'clamp(1.6rem, 3vw, 2.2rem)',
+                    fontSize: 'clamp(1.5rem, 2.7vw, 2rem)',
                     color: '#FFFFFF',
                     margin: '0 0 14px 0',
                     lineHeight: 1.2,

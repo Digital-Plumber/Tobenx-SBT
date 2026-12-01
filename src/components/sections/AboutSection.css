@@ -1,6 +1,6 @@
 .about-section {
   scroll-margin-top: 5.5rem;
-  padding: clamp(5rem, 8vw, 7rem) 1.5rem;
+  padding: clamp(4.5rem, 7vw, 6.25rem) 1.5rem;
   color: #f8fafc;
   background:
     radial-gradient(ellipse at 14% 10%, rgba(21, 196, 74, 0.1), transparent 38%),
@@ -32,7 +32,7 @@
 .about-section__intro h2 {
   margin: 0;
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
   font-weight: 850;
   letter-spacing: -0.04em;
   line-height: 1.08;
@@ -84,6 +84,12 @@
   color: #aeb9c8;
   font-size: 0.93rem;
   line-height: 1.6;
+}
+
+.about-pillar a {
+  color: #36f4a4;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 @media (max-width: 520px) {

@@ -21,7 +21,7 @@ export default function TrustStatsBar() {
       className="trust-stats-section"
       style={{
         backgroundColor: '#030712',
-        padding: '72px 24px 34px',
+        padding: '64px 24px 30px',
         color: '#FFFFFF',
         fontFamily: "'Inter', sans-serif",
       }}
@@ -56,7 +56,7 @@ export default function TrustStatsBar() {
                 <div
                   style={{
                     fontFamily: "'Montserrat', sans-serif",
-                    fontSize: 'clamp(2.1rem, 4vw, 3.5rem)',
+                    fontSize: 'clamp(1.9rem, 3.6vw, 3.2rem)',
                     lineHeight: 1,
                     fontWeight: 900,
                     letterSpacing: '-0.04em',

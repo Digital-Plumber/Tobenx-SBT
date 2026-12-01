@@ -1,9 +1,11 @@
+import { TECH_EBOOKS_URL } from '../../config/links';
+
 export const footerLinkGroups = [
   {
     title: 'Tobenx Platform',
     links: [
-      { label: 'Phone Accessories', whatsapp: true },
-      { label: 'Tech E-books', href: '/editions' },
+      { label: 'Shop', whatsapp: true },
+      { label: 'Tech E-books', href: TECH_EBOOKS_URL },
       { label: 'Courses', href: 'https://www.shopifyacademy.com' },
     ],
   },
@@ -40,5 +42,5 @@ export const footerSocialLinks = [
   { label: 'YouTube', href: 'https://www.youtube.com/user/shopify' },
   { label: 'Instagram', href: 'https://www.instagram.com/shopify/' },
   { label: 'TikTok', href: 'https://www.tiktok.com/@shopify' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/shopify' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/tobenx/' },
 ];

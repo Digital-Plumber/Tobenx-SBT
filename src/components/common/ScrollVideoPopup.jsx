@@ -218,10 +218,10 @@ export default function ScrollVideoPopup({
       `}</style>
 
       {/* ── Floating PIP Card ───────────────────────────────────── */}
-      <div style={wrapStyle} role="dialog" aria-label="Floating video player">
+      <div className="scroll-video-popup" style={wrapStyle} role="dialog" aria-label="Floating video player">
 
         {/* Header */}
-        <div style={headerStyle}>
+        <div className="scroll-video-popup__header" style={headerStyle}>
           <div style={titleStyle}>
             <span className="svp-dot" style={dotStyle} />
             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{title}</span>
@@ -259,7 +259,7 @@ export default function ScrollVideoPopup({
         </div>
 
         {/* Video area */}
-        <div className="svp-overlay-group" style={videoWrapStyle}>
+        <div className="svp-overlay-group scroll-video-popup__video" style={videoWrapStyle}>
           <video
             ref={videoRef}
             style={videoStyle}

@@ -9,7 +9,7 @@
 
 .tx-button {
   display: inline-flex;
-  min-height: 2.875rem;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
@@ -55,14 +55,39 @@
   transform: translateY(-1px);
 }
 
+.tx-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
 .tx-button:focus-visible {
   outline: 3px solid rgba(54, 244, 164, 0.72);
   outline-offset: 3px;
 }
 
+.jobin-section__cta {
+  width: fit-content;
+  min-height: 48px;
+  padding: 5px 6px;
+  border-radius: 0.9rem;
+}
+
 .tx-button:disabled {
   cursor: not-allowed;
   opacity: 0.55;
+}
+
+button:not(.tx-button):not(:disabled) {
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+button:not(.tx-button):not(:disabled):hover {
+  filter: brightness(1.08);
+}
+
+button:not(.tx-button):not(:disabled):active {
+  filter: brightness(0.96);
+  transform: scale(0.98);
 }
 
 a:not(.tx-button):not(#whatsapp-fab):hover,
@@ -71,7 +96,8 @@ a:not(.tx-button):not(#whatsapp-fab):focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tx-button {
+  .tx-button,
+  button {
     transition: none;
   }
 }

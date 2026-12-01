@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import TobenxLogo from '../common/TobenxLogo';
 import { openTobenxChat } from '../../utils/chatEvents';
+import { WHATSAPP_NUMBER } from '../../config/contact';
+import { TECH_EBOOKS_URL } from '../../config/links';
 
 // ── Responsive hook ───────────────────────────────────────────────────────────
 function useIsDesktop(bp = 1024) {
@@ -26,10 +28,12 @@ const NAV = [
   {
     label: 'Tobenx SBT',
     dropdown: [
-      { icon: '🖥️', label: 'Website Design',        href: '#website-design' },
-      { icon: '🤖', label: 'AI Automation',          href: '#ai-automation' },
-      { icon: '📢', label: 'Digital Marketing',      href: '#digital-marketing' },
-      { icon: '☁️', label: 'Cloud & Infrastructure', href: '#cloud' },
+      { label: 'Shop', href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi, I’d like to shop with Tobenx.')}` },
+      { label: 'Tech E-books', href: TECH_EBOOKS_URL },
+      { label: 'Website Design', href: '#website-design' },
+      { label: 'AI Automation', href: '#ai-automation' },
+      { label: 'Digital Marketing', href: '#digital-marketing' },
+      { label: 'Cloud & Infrastructure', href: '#cloud' },
     ],
   },
   { label: 'Season X',       href: '#season-x', badge: 'Store' },
@@ -37,10 +41,10 @@ const NAV = [
   {
     label: 'JobIn',
     dropdown: [
-      { icon: '💼', label: 'SoftHire',   href: '#softhire' },
-      { icon: '🧑‍💻', label: 'iWork',      href: '#iwork' },
-      { icon: '🔍', label: 'Find Jobs',  href: '#find-jobs' },
-      { icon: '📄', label: 'CV Builder', href: '#cv-builder' },
+      { label: 'SoftHire', href: '#softhire' },
+      { label: 'iWork', href: '#iwork' },
+      { label: 'Find Jobs', href: '#find-jobs' },
+      { label: 'CV Builder', href: '#cv-builder' },
     ],
   },
   { label: 'About',   href: '#about' },
@@ -91,7 +95,7 @@ function Dropdown({ items, visible, id, onSelect }) {
     }}>
       {items.map((it) => (
         <a key={it.label} href={it.href} role="menuitem" tabIndex={visible ? 0 : -1} onClick={onSelect} style={{
-          display: 'flex', alignItems: 'center', gap: '10px',
+          display: 'flex', alignItems: 'center',
           padding: '10px 14px', borderRadius: '9px',
           color: 'rgba(255,255,255,0.85)', textDecoration: 'none',
           fontSize: '14px', fontWeight: 500, whiteSpace: 'nowrap',
@@ -100,7 +104,6 @@ function Dropdown({ items, visible, id, onSelect }) {
           onMouseEnter={e => { e.currentTarget.style.background = 'rgba(26,86,232,0.18)'; e.currentTarget.style.color = '#fff'; }}
           onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'rgba(255,255,255,0.85)'; }}
         >
-          <span style={{ fontSize: '16px', lineHeight: 1 }}>{it.icon}</span>
           {it.label}
         </a>
       ))}
@@ -352,13 +355,12 @@ export default function Header() {
                             <a key={sub.label} href={sub.href}
                               onClick={() => setMobOpen(false)}
                               style={{
-                                display: 'flex', alignItems: 'center', gap: '10px',
+                                display: 'flex', alignItems: 'center',
                                 padding: '12px 8px',
                                 color: 'rgba(255,255,255,0.75)',
                                 textDecoration: 'none',
                                 fontSize: '15px', fontWeight: 500,
                               }}>
-                              <span style={{ fontSize: '18px' }}>{sub.icon}</span>
                               {sub.label}
                             </a>
                           ))}

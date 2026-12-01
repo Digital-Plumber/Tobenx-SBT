@@ -33,7 +33,6 @@ const TILES = [
     label: 'Website Design',
     badge: 'Tobenx SBT',
     badgeColor: '#1A56E8',
-    emoji: '🖥️',
     headline: 'Your brand, beautifully built',
     desc: 'Custom websites designed to convert, with mobile-first layouts and AI-powered features.',
     accent: 'linear-gradient(135deg, #0D1B5E 0%, #1A56E8 100%)',
@@ -45,7 +44,6 @@ const TILES = [
     label: 'Season X Store',
     badge: 'E-Commerce',
     badgeColor: '#F59E0B',
-    emoji: '🛍️',
     headline: 'Shop the season\'s best',
     desc: 'Curated fashion & lifestyle products. Delivered across Africa.',
     accent: 'linear-gradient(135deg, #1C0A00 0%, #C2410C 100%)',
@@ -57,7 +55,6 @@ const TILES = [
     label: 'Tobenx Academy',
     badge: 'Learning',
     badgeColor: '#8B5CF6',
-    emoji: '🎓',
     headline: 'Skills that pay the bills',
     desc: 'Live cohorts, video courses & mentorship in tech, design & business.',
     accent: 'linear-gradient(135deg, #1E0A3C 0%, #7C3AED 100%)',
@@ -69,7 +66,6 @@ const TILES = [
     label: 'JobIn Platform',
     badge: 'Careers',
     badgeColor: '#15C44A',
-    emoji: '💼',
     headline: 'Your next opportunity',
     desc: 'Find jobs, build your CV, and get hired with SoftHire AI.',
     accent: 'linear-gradient(135deg, #022C1A 0%, #15803D 100%)',
@@ -108,7 +104,6 @@ function TileCard({ tile, active, direction }) {
         }}>
           {tile.badge}
         </span>
-        <span style={{ fontSize: '36px', lineHeight: 1 }}>{tile.emoji}</span>
       </div>
 
       {/* Label */}
@@ -311,7 +306,7 @@ export default function HeroSection() {
             <div aria-hidden="true" style={{
               fontFamily: "'Montserrat', 'Inter', system-ui, sans-serif",
               fontWeight: 900,
-              fontSize: 'clamp(32px, 4vw, 56px)',
+              fontSize: 'clamp(29px, 3.7vw, 51px)',
               lineHeight: 1.1,
               letterSpacing: '-0.03em',
               color: '#fff',
@@ -364,7 +359,7 @@ export default function HeroSection() {
 
           {/* Subheadline */}
           <p style={{
-            fontSize: 'clamp(16px, 1.6vw, 20px)',
+            fontSize: 'clamp(15px, 1.5vw, 19px)',
             lineHeight: 1.65,
             color: 'rgba(255,255,255,0.68)',
             maxWidth: '500px',

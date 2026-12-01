@@ -1,5 +1,5 @@
 .final-cta {
-  padding: clamp(4rem, 9vw, 7rem) 1.5rem;
+  padding: clamp(3.5rem, 8vw, 6rem) 1.5rem;
   color: #f8fafc;
   background: #05070a;
 }
@@ -50,7 +50,7 @@
 .final-cta h2 {
   margin: 0;
   color: #f8fafc;
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(1.8rem, 4.5vw, 3.15rem);
   font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 1.08;
@@ -61,7 +61,7 @@
   max-width: 39rem;
   margin: 1.25rem auto 0;
   color: #b8c4c8;
-  font-size: clamp(1rem, 2vw, 1.125rem);
+  font-size: clamp(0.96rem, 1.8vw, 1.06rem);
   line-height: 1.7;
   text-wrap: pretty;
 }

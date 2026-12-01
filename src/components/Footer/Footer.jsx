@@ -6,7 +6,7 @@ import './Footer.css';
 
 function FooterLink({ label, href, whatsapp = false }) {
   const destination = whatsapp
-    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi, I’m interested in phone accessories.')}`
+    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi, I’d like to shop with Tobenx.')}`
     : href;
   const external = whatsapp || destination.startsWith('https://');
 

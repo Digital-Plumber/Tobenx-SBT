@@ -29,7 +29,7 @@ export default function TestimonialsSection() {
       style={{
         backgroundColor: '#030712',
         color: '#FFFFFF',
-        padding: '34px 24px 92px',
+        padding: '30px 24px 76px',
         borderBottom: '1px solid rgba(255,255,255,0.08)',
         fontFamily: "'Inter', sans-serif",
       }}
@@ -53,7 +53,7 @@ export default function TestimonialsSection() {
               margin: 0,
               fontFamily: "'Montserrat', sans-serif",
               fontWeight: 900,
-              fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)',
+              fontSize: 'clamp(1.65rem, 3.2vw, 2.5rem)',
               lineHeight: 1.05,
               letterSpacing: '-0.035em',
             }}

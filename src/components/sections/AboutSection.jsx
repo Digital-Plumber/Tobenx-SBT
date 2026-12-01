@@ -1,12 +1,15 @@
 import React from 'react';
 import { WHATSAPP_NUMBER } from '../../config/contact';
+import { TECH_EBOOKS_URL } from '../../config/links';
 import './AboutSection.css';
 
 const PILLARS = [
   {
     number: '01',
     title: 'Shop',
-    description: 'Explore seasonal fashion at Season X, phone accessories, and tech e-books from Tobenx.',
+    description: (
+      <>Explore seasonal fashion, products, and <a href={TECH_EBOOKS_URL} target="_blank" rel="noopener noreferrer">tech e-books</a> from Tobenx.</>
+    ),
   },
   {
     number: '02',
@@ -37,13 +40,13 @@ export default function AboutSection() {
             and tools for finding work. Explore{' '}
             <a href="#season-x">Season X</a>, shop{' '}
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi, I’m interested in phone accessories.')}`}
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi, I’m interested in shopping.')}`}
               target="_blank"
               rel="noopener noreferrer"
             >
-              phone accessories
+              Shop
             </a>, and{' '}
-            <a href="/editions">discover tech e-books</a>, or learn how Tobenx can support your business and career.
+            <a href={TECH_EBOOKS_URL} target="_blank" rel="noopener noreferrer">discover tech e-books</a>, or learn how Tobenx can support your business and career.
           </p>
         </div>
 
