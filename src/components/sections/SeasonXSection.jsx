@@ -192,7 +192,7 @@ export default function SeasonXSection() {
         background:
           'radial-gradient(circle at 50% 0%, rgba(54,244,164,0.12), transparent 34%), linear-gradient(180deg, #02090A 0%, #030712 100%)',
         color: '#FFFFFF',
-        padding: '86px 24px 88px',
+        padding: 'clamp(56px, 6vw, 76px) clamp(16px, 3vw, 24px) clamp(60px, 6vw, 78px)',
         borderBottom: '1px solid rgba(255,255,255,0.08)',
         fontFamily: "'Inter', sans-serif",
       }}
@@ -231,7 +231,7 @@ export default function SeasonXSection() {
                 maxWidth: '780px',
                 fontFamily: "'Montserrat', sans-serif",
                 fontWeight: 900,
-                fontSize: 'clamp(2.5rem, 5vw, 4.7rem)',
+                fontSize: 'clamp(1.8rem, 3.6vw, 3rem)',
                 lineHeight: 0.98,
                 letterSpacing: '-0.045em',
               }}
@@ -334,7 +334,7 @@ export default function SeasonXSection() {
                 style={{
                   margin: 0,
                   fontFamily: "'Montserrat', sans-serif",
-                  fontSize: 'clamp(1.55rem, 3vw, 2.35rem)',
+                  fontSize: 'clamp(1.4rem, 2.7vw, 2.1rem)',
                   fontWeight: 900,
                   letterSpacing: '-0.03em',
                 }}
@@ -358,7 +358,7 @@ export default function SeasonXSection() {
               aria-labelledby={`season-x-tab-${activeTab}`}
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))',
                 gap: '18px',
               }}
             >

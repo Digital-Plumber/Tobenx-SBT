@@ -7,7 +7,7 @@ import React, { useState, useEffect, useRef } from 'react';
  * the user scrolls past 80 px (i.e. leaves the hero section).
  * 
  * Uses 100% inline styles so NO Tailwind class is needed for the
- * critical show/hide logic – making it impossible for a missing
+ * critical show/hide logic - making it impossible for a missing
  * CSS class to silently hide the component.
  */
 export default function ScrollVideoPopup({
@@ -18,6 +18,7 @@ export default function ScrollVideoPopup({
 }) {
   const videoRef     = useRef(null);
   const [visible, setVisible]   = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [muted, setMuted]       = useState(true);
   const [playing, setPlaying]   = useState(false);
@@ -33,12 +34,24 @@ export default function ScrollVideoPopup({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    const footer = document.querySelector('footer[data-component-name="footer"]');
+    if (!footer || !('IntersectionObserver' in window)) return undefined;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setFooterVisible(entry.isIntersecting);
+    }, { threshold: 0 });
+
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
   // ── Auto-play when popup becomes visible ──────────────────────
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
 
-    if (visible && !dismissed) {
+    if (visible && !footerVisible && !dismissed) {
       vid.muted = true;
       setMuted(true);
       vid.play()
@@ -52,7 +65,7 @@ export default function ScrollVideoPopup({
       vid.pause();
       setPlaying(false);
     }
-  }, [visible, dismissed]);
+  }, [visible, footerVisible, dismissed]);
 
   function togglePlay() {
     const vid = videoRef.current;
@@ -72,14 +85,14 @@ export default function ScrollVideoPopup({
     setMuted(vid.muted);
   }
 
-  const show = visible && !dismissed;
+  const show = visible && !footerVisible && !dismissed;
 
   // ── Inline style objects ───────────────────────────────────────
   const wrapStyle = {
     position: 'fixed',
-    bottom: '24px',
-    right: '24px',
-    width: '320px',
+    bottom: '16px',
+    right: '16px',
+    width: 'min(320px, calc(100vw - 32px))',
     borderRadius: '16px',
     overflow: 'hidden',
     background: '#061A1C',
@@ -205,10 +218,10 @@ export default function ScrollVideoPopup({
       `}</style>
 
       {/* ── Floating PIP Card ───────────────────────────────────── */}
-      <div style={wrapStyle} role="dialog" aria-label="Floating video player">
+      <div className="scroll-video-popup" style={wrapStyle} role="dialog" aria-label="Floating video player">
 
         {/* Header */}
-        <div style={headerStyle}>
+        <div className="scroll-video-popup__header" style={headerStyle}>
           <div style={titleStyle}>
             <span className="svp-dot" style={dotStyle} />
             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{title}</span>
@@ -246,7 +259,7 @@ export default function ScrollVideoPopup({
         </div>
 
         {/* Video area */}
-        <div className="svp-overlay-group" style={videoWrapStyle}>
+        <div className="svp-overlay-group scroll-video-popup__video" style={videoWrapStyle}>
           <video
             ref={videoRef}
             style={videoStyle}

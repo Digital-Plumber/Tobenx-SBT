@@ -148,7 +148,7 @@ export default function EcosystemSection() {
             style={{
               fontFamily: "'Montserrat', sans-serif",
               fontWeight: 900,
-              fontSize: 'clamp(2.2rem, 4.5vw, 3.2rem)',
+              fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)',
               lineHeight: 1.15,
               color: '#FFFFFF',
               margin: '0 0 16px 0',

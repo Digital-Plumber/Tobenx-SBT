@@ -1,0 +1,109 @@
+.about-section {
+  scroll-margin-top: 5.5rem;
+  padding: clamp(4.5rem, 7vw, 6.25rem) 1.5rem;
+  color: #f8fafc;
+  background:
+    radial-gradient(ellipse at 14% 10%, rgba(21, 196, 74, 0.1), transparent 38%),
+    #050a12;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.about-section__inner {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+}
+
+.about-section__intro {
+  max-width: none;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.about-section__eyebrow {
+  margin: 0 0 0.85rem;
+  color: #36f4a4;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.about-section__intro h2 {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.about-section__summary {
+  max-width: 690px;
+  margin: 1.4rem auto 0;
+  color: #aeb9c8;
+  font-size: clamp(0.94rem, 1.3vw, 1.02rem);
+  line-height: 1.7;
+}
+
+.about-section__summary a {
+  color: #36f4a4;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.about-section__pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.about-pillar {
+  min-height: 185px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.about-pillar__number {
+  color: #36f4a4;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.about-pillar h3 {
+  margin: 0.85rem 0 0.5rem;
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+.about-pillar p {
+  margin: 0;
+  color: #aeb9c8;
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.about-pillar a {
+  color: #36f4a4;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 520px) {
+  .about-section__pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .about-pillar {
+    min-height: 0;
+  }
+}
+
+@media (min-width: 521px) and (max-width: 1050px) {
+  .about-section__pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

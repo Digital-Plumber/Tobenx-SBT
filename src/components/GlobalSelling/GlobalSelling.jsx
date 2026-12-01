@@ -107,7 +107,7 @@ export default function GlobalSelling() {
               </div>
 
               {/* Dynamic Localized Action Button */}
-              <button className="w-full py-4 bg-white hover:bg-zinc-200 text-black font-bold text-base rounded-full shadow-xl transition-transform hover:scale-105 active:scale-100 mb-4 flex items-center justify-between px-6">
+              <button className="tx-button tx-button--primary w-full justify-between mb-4">
                 <span>{selectedLocale.buttonText}</span>
                 <span className="bg-black/10 px-3 py-1 rounded-full text-xs font-extrabold">
                   {selectedLocale.currencyCode} {price.toLocaleString()}

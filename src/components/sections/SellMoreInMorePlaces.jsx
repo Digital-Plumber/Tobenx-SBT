@@ -4,15 +4,15 @@ import useIntersectionObserver from '../../utils/useIntersectionObserver';
 /**
  * Section 3: SellMoreInMorePlaces
  * ─────────────────────────────────
- * "Sell more in more places" — three commerce channel cards:
+ * "Sell more in more places"  -  three commerce channel cards:
  *
  * Top card (full-width):
- *  card-ose — Tobenx SBT Online Store Editor demo video (autoplay muted loop)
+ *  card-ose  -  Tobenx SBT Online Store Editor demo video (autoplay muted loop)
  *
  * Bottom row (3 equal cards):
- *  card-channels — Social & Marketplace channels (screenshot image)
- *  card-pos      — Tobenx SBT POS hardware (device image)
- *  card-checkout — Shop app (device mockup image)
+ *  card-channels  -  Social & Marketplace channels (screenshot image)
+ *  card-pos       -  Tobenx SBT POS hardware (device image)
+ *  card-checkout  -  Shop app (device mockup image)
  *
  * All cards use the authentic Tobenx SBT `bg-deep-green` + `border-hairline-green`
  * design system. Cards animate in (opacity + translate) on scroll.
@@ -58,7 +58,7 @@ export default function SellMoreInMorePlaces() {
             style={{ containerType: 'inline-size' }}
           >
             {/*
-             * OSE video — the Tobenx SBT Online Store Editor walkthrough.
+             * OSE video  -  the Tobenx SBT Online Store Editor walkthrough.
              * Autoplay + muted + loop so it plays without user interaction.
              * This is the authenticated visual from cdn.shopify.com.
              */}

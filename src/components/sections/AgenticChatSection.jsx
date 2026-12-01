@@ -4,7 +4,7 @@ import useIntersectionObserver from '../../utils/useIntersectionObserver';
 /**
  * Section 2: AgenticChatSection
  * ──────────────────────────────
- * "Your brand has entered the chat" — Agentic Storefronts showcase.
+ * "Your brand has entered the chat"  -  Agentic Storefronts showcase.
  *
  * Features:
  *  - Dark teal gradient card with glowing borders
@@ -29,7 +29,7 @@ export default function AgenticChatSection() {
           <div className="flex flex-col gap-6 p-6 md:justify-between md:p-10 z-10">
             {/* Three overlapping AI agent avatar circles */}
             <div className="flex items-center">
-              {/* Avatar 1 — Perplexity */}
+              {/* Avatar 1  -  Perplexity */}
               <div
                 className="relative flex items-center justify-center rounded-full bg-white size-12 md:size-14 shadow-xl overflow-hidden border-2 border-[#061A1C]"
                 style={{ zIndex: 3 }}
@@ -40,7 +40,7 @@ export default function AgenticChatSection() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              {/* Avatar 2 — ChatGPT */}
+              {/* Avatar 2  -  ChatGPT */}
               <div
                 className="relative flex items-center justify-center rounded-full bg-white size-12 md:size-14 shadow-xl -ms-4 overflow-hidden border-2 border-[#061A1C]"
                 style={{ zIndex: 2 }}
@@ -51,7 +51,7 @@ export default function AgenticChatSection() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              {/* Avatar 3 — Gemini / Copilot */}
+              {/* Avatar 3  -  Gemini / Copilot */}
               <div
                 className="relative flex items-center justify-center rounded-full bg-white size-12 md:size-14 shadow-xl -ms-4 overflow-hidden border-2 border-[#061A1C] p-2"
                 style={{ zIndex: 1 }}

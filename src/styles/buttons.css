@@ -1,0 +1,103 @@
+:root {
+  --tobenx-button-accent: #36f4a4;
+  --tobenx-button-accent-hover: #65f8bb;
+  --tobenx-button-ink: #061a1c;
+  --tobenx-button-secondary-bg: rgba(255, 255, 255, 0.055);
+  --tobenx-button-secondary-hover: rgba(54, 244, 164, 0.12);
+  --tobenx-button-secondary-border: rgba(255, 255, 255, 0.18);
+}
+
+.tx-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, transform 160ms ease;
+}
+
+.tx-button--primary {
+  color: var(--tobenx-button-ink);
+  background: var(--tobenx-button-accent);
+  box-shadow: 0 5px 18px rgba(54, 244, 164, 0.2);
+}
+
+.tx-button--primary:hover:not(:disabled) {
+  color: var(--tobenx-button-ink);
+  background: var(--tobenx-button-accent-hover);
+  box-shadow: 0 8px 24px rgba(54, 244, 164, 0.3);
+  transform: translateY(-1px);
+}
+
+.tx-button--secondary {
+  color: #f3f7f8;
+  background: var(--tobenx-button-secondary-bg);
+  border-color: var(--tobenx-button-secondary-border);
+}
+
+.tx-button--secondary:hover:not(:disabled) {
+  color: #f3f7f8;
+  background: var(--tobenx-button-secondary-hover);
+  border-color: rgba(54, 244, 164, 0.55);
+  box-shadow: 0 6px 20px rgba(54, 244, 164, 0.12);
+  transform: translateY(-1px);
+}
+
+.tx-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.tx-button:focus-visible {
+  outline: 3px solid rgba(54, 244, 164, 0.72);
+  outline-offset: 3px;
+}
+
+.jobin-section__cta {
+  width: fit-content;
+  min-height: 48px;
+  padding: 5px 6px;
+  border-radius: 0.9rem;
+}
+
+.tx-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button:not(.tx-button):not(:disabled) {
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+button:not(.tx-button):not(:disabled):hover {
+  filter: brightness(1.08);
+}
+
+button:not(.tx-button):not(:disabled):active {
+  filter: brightness(0.96);
+  transform: scale(0.98);
+}
+
+a:not(.tx-button):not(#whatsapp-fab):hover,
+a:not(.tx-button):not(#whatsapp-fab):focus-visible {
+  color: var(--tobenx-button-accent-hover) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-button,
+  button {
+    transition: none;
+  }
+}

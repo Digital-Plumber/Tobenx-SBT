@@ -1,4 +1,5 @@
 import React from 'react';
+import { WHATSAPP_NUMBER } from '../../config/contact';
 import { Mail, MessageCircle, Phone, Send } from 'lucide-react';
 import { openTobenxChat } from '../../utils/chatEvents';
 
@@ -18,7 +19,7 @@ export default function ContactSection() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
             gap: '28px',
             alignItems: 'stretch',
           }}
@@ -49,7 +50,7 @@ export default function ContactSection() {
               style={{
                 margin: 0,
                 fontFamily: "'Montserrat', sans-serif",
-                fontSize: 'clamp(2.5rem, 5vw, 4.6rem)',
+                fontSize: 'clamp(2rem, 4vw, 3.2rem)',
                 fontWeight: 900,
                 lineHeight: 0.98,
                 letterSpacing: '-0.045em',
@@ -63,19 +64,8 @@ export default function ContactSection() {
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '34px' }}>
               <a
-                href="tel:+2348000000000"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                  minHeight: '46px',
-                  padding: '0 16px',
-                  borderRadius: '12px',
-                  backgroundColor: '#36F4A4',
-                  color: '#03110d',
-                  textDecoration: 'none',
-                  fontWeight: 900,
-                }}
+                href={`tel:+${WHATSAPP_NUMBER}`}
+                className="tx-button tx-button--primary"
               >
                 <Phone size={16} />
                 Call Now
@@ -83,39 +73,14 @@ export default function ContactSection() {
               <button
                 type="button"
                 onClick={openTobenxChat}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                  minHeight: '46px',
-                  padding: '0 16px',
-                  borderRadius: '12px',
-                  border: '1px solid rgba(255,255,255,0.14)',
-                  backgroundColor: 'rgba(255,255,255,0.06)',
-                  color: '#FFFFFF',
-                  textDecoration: 'none',
-                  fontWeight: 800,
-                  cursor: 'pointer',
-                }}
+                className="tx-button tx-button--secondary"
               >
                 <MessageCircle size={16} />
                 WhatsApp
               </button>
               <a
                 href="mailto:hello@tobenx.com"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                  minHeight: '46px',
-                  padding: '0 16px',
-                  borderRadius: '12px',
-                  border: '1px solid rgba(255,255,255,0.14)',
-                  backgroundColor: 'rgba(255,255,255,0.06)',
-                  color: '#FFFFFF',
-                  textDecoration: 'none',
-                  fontWeight: 800,
-                }}
+                className="tx-button tx-button--secondary"
               >
                 <Mail size={16} />
                 Email Us
@@ -183,19 +148,7 @@ export default function ContactSection() {
 
             <button
               type="submit"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '10px',
-                minHeight: '52px',
-                padding: '0 20px',
-                border: 0,
-                borderRadius: '14px',
-                backgroundColor: '#36F4A4',
-                color: '#03110d',
-                fontWeight: 900,
-                cursor: 'pointer',
-              }}
+              className="tx-button tx-button--primary"
             >
               Send Message
               <Send size={16} />

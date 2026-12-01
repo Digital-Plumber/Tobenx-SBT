@@ -4,7 +4,7 @@ import useIntersectionObserver from '../../utils/useIntersectionObserver';
 /**
  * Section 12: BuildFastSection
  * ─────────────────────────────
- * "Build fast on Tobenx SBT" — the final conversion section featuring:
+ * "Build fast on Tobenx SBT"  -  the final conversion section featuring:
  *  - 3-step onboarding list (01 Add product / 02 Customize / 03 Set up payments)
  *    • Active step highlights white, inactive dimmed
  *    • Steps auto-rotate every 2.5s

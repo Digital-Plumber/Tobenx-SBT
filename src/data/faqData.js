@@ -11,7 +11,7 @@ export const faqData = [
   {
     question: 'How does Tobenx SBT integrate artificial intelligence (AI)?',
     answer:
-      'Tobenx SBT includes Sidekick—your dedicated commerce AI assistant—and Tobenx SBT Magic tools that help write product descriptions, optimize pricing, generate marketing copy, and analyze store performance automatically.',
+      'Tobenx SBT includes Sidekick, your dedicated commerce AI assistant, and Tobenx SBT Magic tools that help write product descriptions, optimize pricing, generate marketing copy, and analyze store performance automatically.',
   },
   {
     question: 'Can I use my own domain name with Tobenx SBT?',

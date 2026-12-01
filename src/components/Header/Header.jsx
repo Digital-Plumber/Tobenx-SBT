@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import TobenxLogo from '../common/TobenxLogo';
 import { openTobenxChat } from '../../utils/chatEvents';
+import { WHATSAPP_NUMBER } from '../../config/contact';
+import { TECH_EBOOKS_URL } from '../../config/links';
 
 // ── Responsive hook ───────────────────────────────────────────────────────────
 function useIsDesktop(bp = 1024) {
@@ -26,10 +28,12 @@ const NAV = [
   {
     label: 'Tobenx SBT',
     dropdown: [
-      { icon: '🖥️', label: 'Website Design',        href: '#website-design' },
-      { icon: '🤖', label: 'AI Automation',          href: '#ai-automation' },
-      { icon: '📢', label: 'Digital Marketing',      href: '#digital-marketing' },
-      { icon: '☁️', label: 'Cloud & Infrastructure', href: '#cloud' },
+      { label: 'Shop', href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi, I’d like to shop with Tobenx.')}` },
+      { label: 'Tech E-books', href: TECH_EBOOKS_URL },
+      { label: 'Website Design', href: '#website-design' },
+      { label: 'AI Automation', href: '#ai-automation' },
+      { label: 'Digital Marketing', href: '#digital-marketing' },
+      { label: 'Cloud & Infrastructure', href: '#cloud' },
     ],
   },
   { label: 'Season X',       href: '#season-x', badge: 'Store' },
@@ -37,13 +41,12 @@ const NAV = [
   {
     label: 'JobIn',
     dropdown: [
-      { icon: '💼', label: 'SoftHire',   href: '#softhire' },
-      { icon: '🧑‍💻', label: 'iWork',      href: '#iwork' },
-      { icon: '🔍', label: 'Find Jobs',  href: '#find-jobs' },
-      { icon: '📄', label: 'CV Builder', href: '#cv-builder' },
+      { label: 'SoftHire', href: '#softhire' },
+      { label: 'iWork', href: '#iwork' },
+      { label: 'Find Jobs', href: '#find-jobs' },
+      { label: 'CV Builder', href: '#cv-builder' },
     ],
   },
-  { label: 'Pricing', href: '#pricing' },
   { label: 'About',   href: '#about' },
 ];
 
@@ -68,11 +71,11 @@ function WAIcon() {
 }
 
 // ── Dropdown panel ────────────────────────────────────────────────────────────
-function Dropdown({ items, visible }) {
+function Dropdown({ items, visible, id, onSelect }) {
   return (
-    <div role="menu" style={{
+    <div id={id} role="menu" aria-hidden={!visible} style={{
       position: 'absolute',
-      top: 'calc(100% + 10px)',
+      top: '100%',
       left: '50%',
       transform: visible
         ? 'translateX(-50%) translateY(0)'
@@ -91,8 +94,8 @@ function Dropdown({ items, visible }) {
       transition: 'opacity 0.18s ease, transform 0.18s ease',
     }}>
       {items.map((it) => (
-        <a key={it.label} href={it.href} role="menuitem" style={{
-          display: 'flex', alignItems: 'center', gap: '10px',
+        <a key={it.label} href={it.href} role="menuitem" tabIndex={visible ? 0 : -1} onClick={onSelect} style={{
+          display: 'flex', alignItems: 'center',
           padding: '10px 14px', borderRadius: '9px',
           color: 'rgba(255,255,255,0.85)', textDecoration: 'none',
           fontSize: '14px', fontWeight: 500, whiteSpace: 'nowrap',
@@ -101,7 +104,6 @@ function Dropdown({ items, visible }) {
           onMouseEnter={e => { e.currentTarget.style.background = 'rgba(26,86,232,0.18)'; e.currentTarget.style.color = '#fff'; }}
           onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'rgba(255,255,255,0.85)'; }}
         >
-          <span style={{ fontSize: '16px', lineHeight: 1 }}>{it.icon}</span>
           {it.label}
         </a>
       ))}
@@ -115,7 +117,9 @@ export default function Header() {
   const [mobOpen, setMobOpen] = useState(false);  // mobile drawer
   const [mobExp, setMobExp]   = useState(null);   // which mobile accordion is open
   const [scrolled, setScrolled] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
   const navRef   = useRef(null);
+  const mobileDrawerRef = useRef(null);
   const desktop  = useIsDesktop();
 
   /* scroll blur */
@@ -125,16 +129,30 @@ export default function Header() {
     return () => window.removeEventListener('scroll', fn);
   }, []);
 
+  useEffect(() => {
+    const footer = document.querySelector('footer[data-component-name="footer"]');
+    if (!footer || !('IntersectionObserver' in window)) return undefined;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setFooterVisible(entry.isIntersecting);
+    }, { threshold: 0 });
+
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
   /* click-outside to close */
   useEffect(() => {
     const fn = (e) => {
-      if (navRef.current && !navRef.current.contains(e.target)) {
+      const clickedHeader = navRef.current?.contains(e.target);
+      const clickedMobileDrawer = mobileDrawerRef.current?.contains(e.target);
+      if (!clickedHeader && !clickedMobileDrawer) {
         setOpen(null);
         setMobOpen(false);
       }
     };
-    document.addEventListener('mousedown', fn);
-    return () => document.removeEventListener('mousedown', fn);
+    document.addEventListener('pointerdown', fn);
+    return () => document.removeEventListener('pointerdown', fn);
   }, []);
 
   /* lock body scroll on mobile menu */
@@ -160,7 +178,7 @@ export default function Header() {
         }}>
 
           {/* Logo */}
-          <a href="/" aria-label="Tobenx – Home" style={{
+          <a href="/" aria-label="Tobenx - Home" style={{
             flexShrink: 0, display: 'inline-flex', alignItems: 'center', textDecoration: 'none',
           }}>
             <TobenxLogo variant="horizontal" size="sm" theme="dark" />
@@ -177,14 +195,20 @@ export default function Header() {
                 const hasDrop = Boolean(item.dropdown);
                 const isOpen  = open === item.label;
                 return (
-                  <div key={item.label} style={{ position: 'relative' }}
+                  <div
+                    key={item.label}
+                    style={{ position: 'relative' }}
                     onMouseEnter={() => hasDrop && setOpen(item.label)}
                     onMouseLeave={() => hasDrop && setOpen(null)}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(null);
+                    }}
                   >
                     {hasDrop ? (
                       <button
                         aria-haspopup="true"
                         aria-expanded={isOpen}
+                        aria-controls={`nav-menu-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                         onClick={() => setOpen(isOpen ? null : item.label)}
                         style={{
                           display: 'inline-flex', alignItems: 'center', gap: '5px',
@@ -238,7 +262,14 @@ export default function Header() {
                         )}
                       </a>
                     )}
-                    {hasDrop && <Dropdown items={item.dropdown} visible={isOpen} />}
+                    {hasDrop && (
+                      <Dropdown
+                        id={`nav-menu-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                        items={item.dropdown}
+                        visible={isOpen}
+                        onSelect={() => setOpen(null)}
+                      />
+                    )}
                   </div>
                 );
               })}
@@ -248,24 +279,7 @@ export default function Header() {
           {/* ── Desktop CTA ── */}
           {desktop && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
-              <a href="#get-started" id="header-cta-btn" style={{
-                padding: '8px 20px', borderRadius: '8px',
-                background: `linear-gradient(135deg, ${BLUE} 0%, #0F3AAF 100%)`,
-                color: '#fff', fontSize: '14px', fontWeight: 700,
-                textDecoration: 'none', whiteSpace: 'nowrap',
-                boxShadow: '0 4px 16px rgba(26,86,232,0.45)',
-                letterSpacing: '0.01em',
-                transition: 'transform 0.15s, box-shadow 0.15s',
-              }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.transform = 'translateY(-1px)';
-                  e.currentTarget.style.boxShadow = '0 8px 24px rgba(26,86,232,0.6)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.transform = 'none';
-                  e.currentTarget.style.boxShadow = '0 4px 16px rgba(26,86,232,0.45)';
-                }}
-              >
+              <a href="#get-started" id="header-cta-btn" className="tx-button tx-button--primary">
                 Get Started Free
               </a>
             </div>
@@ -302,103 +316,98 @@ export default function Header() {
           )}
         </div>
 
-        {/* ══════════════════ MOBILE DRAWER ══════════════════ */}
-        {!desktop && (
-          <div aria-hidden={!mobOpen} style={{
-            position: 'fixed', top: '68px', left: 0, right: 0, bottom: 0,
-            background: 'rgba(3,6,18,0.98)',
-            backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)',
-            overflowY: 'auto', zIndex: 99,
-            opacity: mobOpen ? 1 : 0,
-            pointerEvents: mobOpen ? 'auto' : 'none',
-            transition: 'opacity 0.25s ease',
-            padding: '24px 24px 48px',
-          }}>
-            <nav aria-label="Mobile navigation">
-              {NAV.map((item) => {
-                const hasDrop   = Boolean(item.dropdown);
-                const isExpanded = mobExp === item.label;
-                return (
-                  <div key={item.label} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                    {hasDrop ? (
-                      <>
-                        <button onClick={() => setMobExp(isExpanded ? null : item.label)} style={{
-                          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                          width: '100%', padding: '18px 4px',
-                          background: 'transparent', border: 'none',
-                          color: '#fff', fontSize: '19px', fontWeight: 600,
-                          cursor: 'pointer', fontFamily: 'inherit',
-                        }}>
-                          {item.label}
-                          <Chevron open={isExpanded} />
-                        </button>
-                        {isExpanded && (
-                          <div style={{ paddingBottom: '12px', paddingLeft: '12px' }}>
-                            {item.dropdown.map((sub) => (
-                              <a key={sub.label} href={sub.href}
-                                onClick={() => setMobOpen(false)}
-                                style={{
-                                  display: 'flex', alignItems: 'center', gap: '10px',
-                                  padding: '12px 8px',
-                                  color: 'rgba(255,255,255,0.75)',
-                                  textDecoration: 'none',
-                                  fontSize: '15px', fontWeight: 500,
-                                }}>
-                                <span style={{ fontSize: '18px' }}>{sub.icon}</span>
-                                {sub.label}
-                              </a>
-                            ))}
-                          </div>
-                        )}
-                      </>
-                    ) : (
-                      <a href={item.href} onClick={() => setMobOpen(false)} style={{
-                        display: 'flex', alignItems: 'center', gap: '8px',
-                        padding: '18px 4px',
+      </header>
+
+      {/* The drawer sits outside the blurred header so its fixed viewport height works on mobile. */}
+      {!desktop && (
+        <div ref={mobileDrawerRef} aria-hidden={!mobOpen} style={{
+          position: 'fixed', top: '68px', left: 0, right: 0, bottom: 0,
+          background: 'rgba(3,6,18,0.98)',
+          backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)',
+          overflowY: 'auto', overscrollBehavior: 'contain', zIndex: 99,
+          opacity: mobOpen ? 1 : 0,
+          pointerEvents: mobOpen ? 'auto' : 'none',
+          transition: 'opacity 0.25s ease',
+          padding: '24px 24px max(48px, env(safe-area-inset-bottom))',
+          height: 'calc(100dvh - 68px)',
+        }}>
+          <nav aria-label="Mobile navigation">
+            {NAV.map((item) => {
+              const hasDrop = Boolean(item.dropdown);
+              const isExpanded = mobExp === item.label;
+              return (
+                <div key={item.label} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                  {hasDrop ? (
+                    <>
+                      <button onClick={() => setMobExp(isExpanded ? null : item.label)} style={{
+                        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                        width: '100%', padding: '18px 4px',
+                        background: 'transparent', border: 'none',
                         color: '#fff', fontSize: '19px', fontWeight: 600,
-                        textDecoration: 'none',
+                        cursor: 'pointer', fontFamily: 'inherit',
                       }}>
                         {item.label}
-                        {item.badge && (
-                          <span style={{
-                            fontSize: '11px', fontWeight: 700, color: GREEN,
-                            border: `1px solid ${GREEN}55`, borderRadius: '4px',
-                            padding: '2px 6px', background: `${GREEN}14`,
-                          }}>
-                            {item.badge}
-                          </span>
-                        )}
-                      </a>
-                    )}
-                  </div>
-                );
-              })}
+                        <Chevron open={isExpanded} />
+                      </button>
+                      {isExpanded && (
+                        <div style={{ paddingBottom: '12px', paddingLeft: '12px' }}>
+                          {item.dropdown.map((sub) => (
+                            <a key={sub.label} href={sub.href}
+                              onClick={() => setMobOpen(false)}
+                              style={{
+                                display: 'flex', alignItems: 'center',
+                                padding: '12px 8px',
+                                color: 'rgba(255,255,255,0.75)',
+                                textDecoration: 'none',
+                                fontSize: '15px', fontWeight: 500,
+                              }}>
+                              {sub.label}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <a href={item.href} onClick={() => setMobOpen(false)} style={{
+                      display: 'flex', alignItems: 'center', gap: '8px',
+                      padding: '18px 4px',
+                      color: '#fff', fontSize: '19px', fontWeight: 600,
+                      textDecoration: 'none',
+                    }}>
+                      {item.label}
+                      {item.badge && (
+                        <span style={{
+                          fontSize: '11px', fontWeight: 700, color: GREEN,
+                          border: `1px solid ${GREEN}55`, borderRadius: '4px',
+                          padding: '2px 6px', background: `${GREEN}14`,
+                        }}>
+                          {item.badge}
+                        </span>
+                      )}
+                    </a>
+                  )}
+                </div>
+              );
+            })}
 
-              {/* Mobile CTA */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '32px' }}>
-                <a href="#get-started" onClick={() => setMobOpen(false)} style={{
-                  display: 'block', padding: '14px', textAlign: 'center',
-                  borderRadius: '10px',
-                  background: `linear-gradient(135deg, ${BLUE}, #0F3AAF)`,
-                  color: '#fff', fontSize: '16px', fontWeight: 700, textDecoration: 'none',
-                  boxShadow: '0 6px 20px rgba(26,86,232,0.4)',
-                }}>
-                  Get Started Free
-                </a>
-              </div>
-            </nav>
-          </div>
-        )}
-      </header>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '32px' }}>
+              <a href="#get-started" onClick={() => setMobOpen(false)} className="tx-button tx-button--primary mobile-header-cta">
+                Get Started Free
+              </a>
+            </div>
+          </nav>
+        </div>
+      )}
 
       {/* ══════════════════ WHATSAPP FAB ══════════════════ */}
       <a href="#chat" onClick={(event) => { event.preventDefault(); openTobenxChat(); }}
         id="whatsapp-fab" aria-label="Open chat with Tobenx"
         style={{
           position: 'fixed', bottom: '28px', left: '24px', zIndex: 9999,
+          display: footerVisible ? 'none' : 'flex',
           width: '56px', height: '56px', borderRadius: '50%',
           background: 'linear-gradient(135deg, #25D366 0%, #128C7E 100%)',
-          color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          color: '#fff', alignItems: 'center', justifyContent: 'center',
           boxShadow: '0 6px 24px rgba(37,211,102,0.45), 0 2px 8px rgba(0,0,0,0.25)',
           textDecoration: 'none',
           transition: 'transform 0.2s ease, box-shadow 0.2s ease',

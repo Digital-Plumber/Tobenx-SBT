@@ -33,9 +33,8 @@ const TILES = [
     label: 'Website Design',
     badge: 'Tobenx SBT',
     badgeColor: '#1A56E8',
-    emoji: '🖥️',
     headline: 'Your brand, beautifully built',
-    desc: 'Custom websites that convert — fast, mobile-first, and AI-powered.',
+    desc: 'Custom websites designed to convert, with mobile-first layouts and AI-powered features.',
     accent: 'linear-gradient(135deg, #0D1B5E 0%, #1A56E8 100%)',
     stat: '200+ sites launched',
     statColor: '#60A5FA',
@@ -45,7 +44,6 @@ const TILES = [
     label: 'Season X Store',
     badge: 'E-Commerce',
     badgeColor: '#F59E0B',
-    emoji: '🛍️',
     headline: 'Shop the season\'s best',
     desc: 'Curated fashion & lifestyle products. Delivered across Africa.',
     accent: 'linear-gradient(135deg, #1C0A00 0%, #C2410C 100%)',
@@ -57,7 +55,6 @@ const TILES = [
     label: 'Tobenx Academy',
     badge: 'Learning',
     badgeColor: '#8B5CF6',
-    emoji: '🎓',
     headline: 'Skills that pay the bills',
     desc: 'Live cohorts, video courses & mentorship in tech, design & business.',
     accent: 'linear-gradient(135deg, #1E0A3C 0%, #7C3AED 100%)',
@@ -69,9 +66,8 @@ const TILES = [
     label: 'JobIn Platform',
     badge: 'Careers',
     badgeColor: '#15C44A',
-    emoji: '💼',
     headline: 'Your next opportunity',
-    desc: 'Find jobs, build your CV, and get hired — powered by SoftHire AI.',
+    desc: 'Find jobs, build your CV, and get hired with SoftHire AI.',
     accent: 'linear-gradient(135deg, #022C1A 0%, #15803D 100%)',
     stat: '8,000+ job listings',
     statColor: '#86EFAC',
@@ -87,7 +83,7 @@ function TileCard({ tile, active, direction }) {
       background: tile.accent,
       border: '1px solid rgba(255,255,255,0.1)',
       boxShadow: '0 32px 80px rgba(0,0,0,0.5)',
-      padding: '32px 28px',
+      padding: 'clamp(20px, 5vw, 32px) clamp(18px, 4.5vw, 28px)',
       display: 'flex',
       flexDirection: 'column',
       justifyContent: 'space-between',
@@ -108,7 +104,6 @@ function TileCard({ tile, active, direction }) {
         }}>
           {tile.badge}
         </span>
-        <span style={{ fontSize: '36px', lineHeight: 1 }}>{tile.emoji}</span>
       </div>
 
       {/* Label */}
@@ -311,7 +306,7 @@ export default function HeroSection() {
             <div aria-hidden="true" style={{
               fontFamily: "'Montserrat', 'Inter', system-ui, sans-serif",
               fontWeight: 900,
-              fontSize: 'clamp(36px, 5vw, 64px)',
+              fontSize: 'clamp(29px, 3.7vw, 51px)',
               lineHeight: 1.1,
               letterSpacing: '-0.03em',
               color: '#fff',
@@ -364,7 +359,7 @@ export default function HeroSection() {
 
           {/* Subheadline */}
           <p style={{
-            fontSize: 'clamp(16px, 1.6vw, 20px)',
+            fontSize: 'clamp(15px, 1.5vw, 19px)',
             lineHeight: 1.65,
             color: 'rgba(255,255,255,0.68)',
             maxWidth: '500px',
@@ -372,36 +367,17 @@ export default function HeroSection() {
           }}>
             Websites. AI automation. Skills. Jobs.{' '}
             <span style={{ color: 'rgba(255,255,255,0.88)' }}>
-              Everything a growing African business — or person needs, in one place.
+              Everything an African business or individual needs to grow.
             </span>
           </p>
 
           {/* CTAs */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center' }}>
+          <div className="hero-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'center' }}>
             {/* Primary */}
             <a
               href="#get-started"
               id="hero-cta-primary"
-              style={{
-                padding: '14px 32px',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg, #1A56E8 0%, #0F3AAF 100%)',
-                color: '#fff',
-                fontFamily: "'Inter', system-ui, sans-serif",
-                fontSize: '16px', fontWeight: 700,
-                textDecoration: 'none',
-                boxShadow: '0 6px 24px rgba(26,86,232,0.45)',
-                transition: 'transform 0.18s ease, box-shadow 0.18s ease',
-                whiteSpace: 'nowrap',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 10px 32px rgba(26,86,232,0.6)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.transform = 'none';
-                e.currentTarget.style.boxShadow = '0 6px 24px rgba(26,86,232,0.45)';
-              }}
+              className="tx-button tx-button--primary"
             >
               Get Started Free
             </a>
@@ -414,26 +390,7 @@ export default function HeroSection() {
                 event.preventDefault();
                 openTobenxChat();
               }}
-              style={{
-                display: 'flex', alignItems: 'center', gap: '10px',
-                padding: '13px 24px',
-                borderRadius: '10px',
-                background: 'rgba(37,211,102,0.1)',
-                border: '1px solid rgba(37,211,102,0.35)',
-                color: '#25D366',
-                fontSize: '15px', fontWeight: 600,
-                textDecoration: 'none',
-                transition: 'background 0.18s ease, border-color 0.18s ease',
-                whiteSpace: 'nowrap',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.background = 'rgba(37,211,102,0.18)';
-                e.currentTarget.style.borderColor = 'rgba(37,211,102,0.6)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.background = 'rgba(37,211,102,0.1)';
-                e.currentTarget.style.borderColor = 'rgba(37,211,102,0.35)';
-              }}
+              className="tx-button tx-button--secondary"
             >
               {/* WhatsApp icon */}
               <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
@@ -549,6 +506,7 @@ export default function HeroSection() {
         @media (max-width: 768px) {
           .hero-grid {
             grid-template-columns: 1fr !important;
+            gap: 2.5rem !important;
           }
         }
       `}</style>

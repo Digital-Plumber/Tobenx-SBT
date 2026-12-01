@@ -10,6 +10,7 @@ import TrustStatsBar from './components/sections/TrustStatsBar';
 import TestimonialsSection from './components/sections/TestimonialsSection';
 import HowItWorksSection from './components/sections/HowItWorksSection';
 import RunAdsSection from './components/sections/RunAdsSection';
+import AboutSection from './components/sections/AboutSection';
 import FinalCTABanner from './components/sections/FinalCTABanner';
 import Footer from './components/Footer/Footer';
 import ScrollVideoPopup from './components/common/ScrollVideoPopup';
@@ -35,6 +36,7 @@ export default function App() {
         <TestimonialsSection />
         <HowItWorksSection />
         <RunAdsSection />
+        <AboutSection />
         <FinalCTABanner />
       </main>
 

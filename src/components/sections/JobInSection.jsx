@@ -25,7 +25,7 @@ const JOBIN_FEATURES = [
   },
   {
     title: 'CV Builder',
-    desc: 'Build a standout CV - manually or with AI.',
+    desc: 'Build a standout CV manually or with AI.',
     cta: 'Build My CV',
     icon: FileText,
     accent: '#C084FC',
@@ -47,13 +47,13 @@ export default function JobInSection() {
       style={{
         backgroundColor: '#030712',
         color: '#FFFFFF',
-        padding: isDesktop ? '104px 48px' : '68px 20px',
+        padding: isDesktop ? '72px 40px' : 'clamp(40px, 7vw, 54px) 16px',
         borderBottom: '1px solid rgba(255,255,255,0.08)',
         fontFamily: "'Inter', sans-serif",
       }}
     >
       <div style={{ maxWidth: '1180px', margin: '0 auto' }}>
-        <div style={{ textAlign: 'center', marginBottom: isDesktop ? '52px' : '36px' }}>
+        <div style={{ textAlign: 'center', marginBottom: isDesktop ? '40px' : '30px' }}>
           <p
             style={{
               margin: '0 0 14px 0',
@@ -71,8 +71,8 @@ export default function JobInSection() {
               margin: 0,
               fontFamily: "'Montserrat', sans-serif",
               fontWeight: 900,
-              fontSize: 'clamp(2.55rem, 6vw, 5.2rem)',
-              lineHeight: 0.95,
+              fontSize: 'clamp(1.7rem, 3vw, 2.8rem)',
+              lineHeight: 1.05,
               letterSpacing: '-0.045em',
             }}
           >
@@ -80,7 +80,7 @@ export default function JobInSection() {
           </h2>
           <p
             style={{
-              margin: '22px auto 0',
+              margin: '16px auto 0',
               maxWidth: '640px',
               color: '#9CA3AF',
               fontSize: 'clamp(1rem, 1.6vw, 1.18rem)',
@@ -106,12 +106,12 @@ export default function JobInSection() {
           <div
             style={{
               position: 'relative',
-              padding: isDesktop ? '44px 40px' : '30px 24px',
-              minHeight: isDesktop ? '560px' : 'auto',
+              padding: isDesktop ? '32px' : '24px 20px',
+              minHeight: isDesktop ? '460px' : 'auto',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
-              gap: '34px',
+              gap: '26px',
               borderRight: isDesktop ? '1px solid rgba(255,255,255,0.1)' : 'none',
               borderBottom: isDesktop ? 'none' : '1px solid rgba(255,255,255,0.1)',
               background:
@@ -125,8 +125,8 @@ export default function JobInSection() {
                   maxWidth: '440px',
                   fontFamily: "'Montserrat', sans-serif",
                   fontWeight: 900,
-                  fontSize: 'clamp(2rem, 3.5vw, 3.1rem)',
-                  lineHeight: 1.05,
+                  fontSize: 'clamp(1.55rem, 2.35vw, 2.2rem)',
+                  lineHeight: 1.1,
                   letterSpacing: '-0.035em',
                 }}
               >
@@ -134,11 +134,11 @@ export default function JobInSection() {
               </h3>
               <p
                 style={{
-                  margin: '20px 0 0',
+                  margin: '16px 0 0',
                   maxWidth: '430px',
                   color: '#D1D5DB',
-                  fontSize: '1rem',
-                  lineHeight: 1.75,
+                  fontSize: '0.94rem',
+                  lineHeight: 1.65,
                 }}
               >
                 Hire vetted builders, join as a freelancer, browse roles, or create a sharper CV with AI support.
@@ -147,26 +147,13 @@ export default function JobInSection() {
 
             <a
               href="#contact"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                width: 'fit-content',
-                minHeight: '56px',
-                padding: '6px',
-                borderRadius: '16px',
-                backgroundColor: '#36F4A4',
-                color: '#03110d',
-                textDecoration: 'none',
-                fontWeight: 900,
-                fontSize: '0.95rem',
-                boxShadow: '0 18px 42px rgba(54,244,164,0.25)',
-              }}
+              className="tx-button tx-button--primary jobin-section__cta"
             >
-              <span style={{ padding: '0 18px' }}>Explore JobIn</span>
+              <span style={{ padding: '0 14px' }}>Explore JobIn</span>
               <span
                 style={{
-                  width: '44px',
-                  height: '44px',
+                  width: '38px',
+                  height: '38px',
                   borderRadius: '12px',
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -192,8 +179,8 @@ export default function JobInSection() {
               <article
                 key={title}
                 style={{
-                  minHeight: isDesktop ? '280px' : '230px',
-                  padding: isDesktop ? '34px' : '26px',
+                  minHeight: isDesktop ? '230px' : '200px',
+                  padding: isDesktop ? '26px' : '22px',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -203,9 +190,9 @@ export default function JobInSection() {
                 <div>
                   <div
                     style={{
-                      width: '54px',
-                      height: '54px',
-                      borderRadius: '16px',
+                      width: '46px',
+                      height: '46px',
+                      borderRadius: '14px',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -213,10 +200,10 @@ export default function JobInSection() {
                       border: `1px solid ${accent}55`,
                       backgroundColor: 'rgba(255,255,255,0.045)',
                       boxShadow: `0 16px 36px ${accent}18`,
-                      marginBottom: '24px',
+                      marginBottom: '18px',
                     }}
                   >
-                    <Icon size={24} strokeWidth={2.35} aria-hidden="true" />
+                    <Icon size={21} strokeWidth={2.2} aria-hidden="true" />
                   </div>
 
                   <h3
@@ -224,7 +211,7 @@ export default function JobInSection() {
                       margin: 0,
                       fontFamily: "'Montserrat', sans-serif",
                       fontWeight: 900,
-                      fontSize: '1.55rem',
+                      fontSize: '1.3rem',
                       letterSpacing: '-0.025em',
                     }}
                   >
@@ -232,11 +219,11 @@ export default function JobInSection() {
                   </h3>
                   <p
                     style={{
-                      margin: '12px 0 0',
+                      margin: '9px 0 0',
                       maxWidth: '280px',
                       color: '#B8C5C9',
-                      fontSize: '0.96rem',
-                      lineHeight: 1.65,
+                      fontSize: '0.9rem',
+                      lineHeight: 1.55,
                     }}
                   >
                     {desc}
@@ -245,21 +232,7 @@ export default function JobInSection() {
 
                 <a
                   href="#contact"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    width: 'fit-content',
-                    minHeight: '44px',
-                    padding: '0 16px',
-                    borderRadius: '12px',
-                    border: '1px solid rgba(255,255,255,0.12)',
-                    backgroundColor: 'rgba(255,255,255,0.055)',
-                    color: '#FFFFFF',
-                    textDecoration: 'none',
-                    fontSize: '0.9rem',
-                    fontWeight: 800,
-                  }}
+                  className="tx-button tx-button--secondary"
                 >
                   <span>{cta}</span>
                   <ArrowRight size={15} strokeWidth={2.7} aria-hidden="true" />

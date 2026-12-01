@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Tobenx SBT — Professional Brand Logo Component
+ * Tobenx SBT  -  Professional Brand Logo Component
  * ─────────────────────────────────────────────────
  * Accurate SVG recreation of the Tobenx brand identity:
  *   - Navy blue (#0D1B5E) wordmark "Toben"
@@ -30,7 +30,7 @@ export default function TobenxLogo({
 
   const s = scales[size] || scales.md;
 
-  // Brand palette — exact match to the original Tobenx logo
+  // Brand palette  -  exact match to the original Tobenx logo
   const NAVY = '#0D1B5E';
   const BLUE = '#1A56E8';
   const GREEN = '#15C44A';

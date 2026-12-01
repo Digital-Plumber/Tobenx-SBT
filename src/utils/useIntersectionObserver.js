@@ -1,5 +1,5 @@
 /**
- * useIntersectionObserver — Reusable hook for scroll-triggered visibility.
+ * useIntersectionObserver  -  Reusable hook for scroll-triggered visibility.
  *
  * Returns a [ref, isVisible] tuple.
  * When the element enters the viewport (by `threshold`), `isVisible` flips to true.

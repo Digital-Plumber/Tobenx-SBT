@@ -244,9 +244,10 @@ export default function SbtSection({
   return (
     <section
       id={sectionId}
+      className="sbt-section"
       style={{
         backgroundColor: '#030712',
-        padding: isDesktop ? '100px 48px' : '64px 20px',
+        padding: isDesktop ? '88px 48px' : '56px 20px',
         color: '#FFFFFF',
         fontFamily: "'Inter', sans-serif",
         position: 'relative',
@@ -277,7 +278,7 @@ export default function SbtSection({
             style={{
               fontFamily: "'Montserrat', sans-serif",
               fontWeight: 900,
-              fontSize: 'clamp(2rem, 4.5vw, 3.2rem)',
+              fontSize: 'clamp(1.65rem, 3.2vw, 2.4rem)',
               lineHeight: 1.15,
               color: '#FFFFFF',
               margin: '0 0 16px 0',
@@ -290,7 +291,7 @@ export default function SbtSection({
           {/* Subtitle */}
           <p
             style={{
-              fontSize: 'clamp(1rem, 1.6vw, 1.15rem)',
+              fontSize: 'clamp(0.96rem, 1.5vw, 1.08rem)',
               color: '#9CA3AF',
               maxWidth: '720px',
               margin: '0 auto',
@@ -379,7 +380,7 @@ export default function SbtSection({
                   style={{
                     fontFamily: "'Montserrat', sans-serif",
                     fontWeight: 900,
-                    fontSize: 'clamp(1.6rem, 3vw, 2.2rem)',
+                    fontSize: 'clamp(1.5rem, 2.7vw, 2rem)',
                     color: '#FFFFFF',
                     margin: '0 0 14px 0',
                     lineHeight: 1.2,
@@ -412,20 +413,7 @@ export default function SbtSection({
             >
               <a
                 href={currentService.ctaLink}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  backgroundColor: '#36F4A4',
-                  color: '#061A1C',
-                  fontWeight: 800,
-                  fontSize: '0.95rem',
-                  padding: '12px 24px',
-                  borderRadius: '10px',
-                  textDecoration: 'none',
-                  transition: 'all 0.2s ease',
-                  boxShadow: '0 4px 16px rgba(54, 244, 164, 0.25)',
-                }}
+                className="tx-button tx-button--primary"
               >
                 <span>{currentService.ctaText}</span>
               </a>
@@ -520,20 +508,7 @@ export default function SbtSection({
             {/* Primary CTA */}
             <a
               href={primaryCta.href}
-              style={{
-                backgroundColor: '#10B981',
-                color: '#000000',
-                fontWeight: 700,
-                fontSize: '0.9rem',
-                padding: '12px 24px',
-                borderRadius: '8px',
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                whiteSpace: 'nowrap',
-              }}
+              className="tx-button tx-button--primary"
             >
               <span>{primaryCta.label}</span>
               <span>→</span>
@@ -545,21 +520,7 @@ export default function SbtSection({
               onClick={secondaryCta.href === '#chat' ? (event) => { event.preventDefault(); openTobenxChat(); } : undefined}
               target={secondaryCta.external ? '_blank' : undefined}
               rel={secondaryCta.external ? 'noopener noreferrer' : undefined}
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.06)',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                color: '#FFFFFF',
-                fontWeight: 600,
-                fontSize: '0.9rem',
-                padding: '12px 24px',
-                borderRadius: '8px',
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                whiteSpace: 'nowrap',
-              }}
+              className="tx-button tx-button--secondary"
             >
               <span>{secondaryCta.label}</span>
             </a>

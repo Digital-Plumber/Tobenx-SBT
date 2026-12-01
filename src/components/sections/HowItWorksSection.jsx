@@ -51,7 +51,7 @@ export default function HowItWorksSection() {
         background:
           'radial-gradient(circle at 50% 0%, rgba(75,85,99,0.34), transparent 38%), linear-gradient(180deg, #131720 0%, #030712 68%)',
         color: '#FFFFFF',
-        padding: isDesktop ? '90px 48px 84px' : '64px 20px',
+        padding: isDesktop ? '80px 48px 74px' : '56px 20px',
         borderBottom: '1px solid rgba(255,255,255,0.08)',
         fontFamily: "'Inter', sans-serif",
       }}
@@ -62,7 +62,7 @@ export default function HowItWorksSection() {
             margin: isDesktop ? '0 0 54px' : '0 0 38px',
             textAlign: 'center',
             fontFamily: "'Montserrat', sans-serif",
-            fontSize: 'clamp(2.7rem, 6vw, 5.4rem)',
+            fontSize: 'clamp(2rem, 3.6vw, 3.4rem)',
             lineHeight: 0.96,
             fontWeight: 900,
             letterSpacing: '-0.045em',
@@ -171,7 +171,7 @@ export default function HowItWorksSection() {
                         style={{
                           display: 'block',
                           color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.82)',
-                          fontSize: 'clamp(1.65rem, 3.3vw, 3rem)',
+                          fontSize: 'clamp(1.5rem, 3vw, 2.7rem)',
                           lineHeight: 1.1,
                           fontWeight: 700,
                           letterSpacing: '-0.035em',
